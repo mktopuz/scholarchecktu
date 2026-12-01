@@ -1,0 +1,1821 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MSBA Orientation — The Orientation Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f5efe1;
+        --bg-soft:#efe6d0;
+        --surface:#fffdf6;
+        --surface-2:#fdf6e3;
+        --ink:#1c2340;
+        --muted:#5b6378;
+        --line:#ddd2b8;
+        --navy:#1a2150;
+        --navy-deep:#12173c;
+        --gold:#d98e04;
+        --gold-bright:#f2b33d;
+        --gold-soft:#fbeecd;
+        --teal:#0d9488;
+        --teal-soft:#d7f2ec;
+        --red:#cf3f3f;
+        --red-soft:#fbe3e1;
+        --green:#1d9e62;
+        --green-soft:#dcf4e5;
+        --shadow:0 10px 30px rgba(28,35,64,.10);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0e1230;
+          --bg-soft:#12173c;
+          --surface:#181f4a;
+          --surface-2:#1d2657;
+          --ink:#f4edd9;
+          --muted:#a9b0cc;
+          --line:#2e3768;
+          --navy:#232c66;
+          --navy-deep:#0e1230;
+          --gold:#f2b33d;
+          --gold-bright:#ffc95e;
+          --gold-soft:#33305e;
+          --teal:#2dd4bf;
+          --teal-soft:#173f42;
+          --red:#f08080;
+          --red-soft:#4a2438;
+          --green:#4ade80;
+          --green-soft:#1d4038;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Public Sans",system-ui,sans-serif;
+        font-size:16.5px;line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3,.display{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.12;margin:0}
+      .mono{font-family:"Space Mono",monospace}
+      .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+      a{color:var(--teal)}
+      button{font:inherit;cursor:pointer}
+      :focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:6px}
+
+      /* ---------- HUD ---------- */
+      .hud{
+        position:sticky;top:0;z-index:50;
+        background:color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter:blur(10px);
+        border-bottom:2px solid var(--line);
+      }
+      .hud-inner{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+      .hud-brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:.01em}
+      .hud-brand .crest{
+        width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--gold-bright);
+        display:grid;place-items:center;flex:none;
+      }
+      .hud-brand small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:.62rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+      .hud-stats{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .chip{
+        display:inline-flex;align-items:center;gap:7px;
+        background:var(--surface);border:2px solid var(--line);border-radius:999px;
+        padding:5px 13px;font-family:"Space Mono",monospace;font-size:.82rem;font-weight:700;
+      }
+      .chip svg{flex:none}
+      .chip.xp{border-color:var(--gold);background:var(--gold-soft)}
+      .levelbar{width:110px;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+      .levelbar i{display:block;height:100%;background:var(--gold-bright);border-radius:99px;transition:width .6s ease}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:44px 0 10px}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+      .kicker{
+        display:inline-flex;align-items:center;gap:8px;
+        font-family:"Space Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+        background:var(--navy);color:var(--gold-bright);border-radius:999px;padding:6px 14px;
+      }
+      .hero h1{font-size:clamp(2.4rem,5.4vw,3.9rem);font-weight:800;margin:16px 0 6px}
+      .hero h1 .quest{color:var(--gold)}
+      .hero .sub{font-size:1.13rem;color:var(--muted);max-width:34rem;margin:10px 0 0}
+      .hero .sub strong{color:var(--ink)}
+      .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+      .btn{
+        display:inline-flex;align-items:center;gap:9px;border:none;border-radius:13px;
+        padding:13px 22px;font-weight:700;font-size:1rem;text-decoration:none;
+        transition:transform .15s ease, box-shadow .15s ease;
+      }
+      .btn:active{transform:translateY(1px)}
+      .btn-gold{background:var(--gold-bright);color:#231a02;box-shadow:0 6px 0 #a86e06}
+      .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 0 #a86e06}
+      .btn-ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+      .btn-ghost:hover{transform:translateY(-2px)}
+      .hero-facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:.9rem;color:var(--muted)}
+      .hero-facts span{display:inline-flex;gap:7px;align-items:center}
+      .hero-art{
+        border-radius:22px;overflow:hidden;border:3px solid var(--navy);
+        box-shadow:var(--shadow);line-height:0;background:var(--navy-deep);
+      }
+      .hero-art img{width:100%;height:auto;display:block}
+      .hero-art figcaption{
+        line-height:1.45;background:var(--navy);color:#e9e2cd;font-size:.82rem;
+        padding:10px 16px;font-family:"Space Mono",monospace;letter-spacing:.03em;
+      }
+
+      /* ---------- How it plays ---------- */
+      .howto{padding:38px 0 6px}
+      .howto-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+      .how-card{
+        background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+        padding:18px;position:relative;
+      }
+      .how-card .stepnum{
+        font-family:"Space Mono",monospace;font-weight:700;font-size:.72rem;letter-spacing:.12em;
+        color:var(--gold);text-transform:uppercase;
+      }
+      .how-card h3{font-size:1.06rem;margin:8px 0 5px}
+      .how-card p{margin:0;color:var(--muted);font-size:.93rem}
+      .how-card .ic{
+        width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px;
+        background:var(--gold-soft);color:var(--gold);
+      }
+      .how-card:nth-child(2) .ic{background:var(--teal-soft);color:var(--teal)}
+      .how-card:nth-child(3) .ic{background:var(--gold-soft);color:var(--gold)}
+      .how-card:nth-child(4) .ic{background:var(--red-soft);color:var(--red)}
+
+      .section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:44px}
+      .section-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800}
+      .section-head p{color:var(--muted);margin:0}
+
+      /* ---------- Episode trail ---------- */
+      .trail{margin-top:22px;display:flex;flex-direction:column;gap:0}
+      .ep{
+        display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;
+        background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);
+        padding:20px 22px;position:relative;
+      }
+      .ep + .ep{margin-top:14px}
+      .ep::before{
+        content:"";position:absolute;left:64px;top:-16px;height:16px;width:0;
+        border-left:3px dashed var(--line);
+      }
+      .ep:first-child::before{display:none}
+      .boss + .ep::before{display:none}
+      .ep-medal{
+        width:64px;height:64px;border-radius:50%;flex:none;
+        display:grid;place-items:center;text-align:center;
+        background:var(--navy);color:var(--gold-bright);
+        font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+        border:3px solid var(--gold);
+      }
+      .ep-medal small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:.55rem;letter-spacing:.14em;color:#cfd4ea}
+      .ep-medal .n{font-size:1.45rem;line-height:1}
+      .ep.locked .ep-medal{background:var(--bg-soft);color:var(--muted);border-color:var(--line)}
+      .ep.cleared .ep-medal{background:var(--teal);border-color:var(--teal);color:#fff}
+      .ep-body h3{font-size:1.22rem;font-weight:700}
+      .ep-body .chap{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
+      .ep-body p{margin:5px 0 0;color:var(--muted);font-size:.95rem;max-width:44rem}
+      .ep-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+      .tag{
+        font-size:.74rem;font-weight:600;background:var(--bg-soft);border:1.5px solid var(--line);
+        border-radius:999px;padding:3px 10px;color:var(--muted);
+      }
+      .ep-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+      .ep-xp{font-family:"Space Mono",monospace;font-weight:700;font-size:.85rem;color:var(--gold)}
+      .stars{font-size:1rem;letter-spacing:2px;color:var(--line)}
+      .stars .on{color:var(--gold-bright)}
+      .btn-play{
+        background:var(--navy);color:#fff;border:none;border-radius:11px;padding:11px 20px;
+        font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 0 var(--navy-deep);
+      }
+      .btn-play:hover{transform:translateY(-2px)}
+      .btn-play:disabled{background:var(--bg-soft);color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none}
+      .ep.locked{opacity:.75}
+      .status-pill{
+        font-family:"Space Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+        border-radius:999px;padding:4px 11px;
+      }
+      .status-pill.now{background:var(--gold-soft);color:var(--gold);border:1.5px solid var(--gold)}
+      .status-pill.done{background:var(--teal-soft);color:var(--teal);border:1.5px solid var(--teal)}
+      .status-pill.lock{background:var(--bg-soft);color:var(--muted);border:1.5px solid var(--line)}
+
+      /* boss cards */
+      .boss{
+        margin-top:14px;border-radius:var(--radius);padding:20px 22px;
+        background:var(--navy);color:#f2ead8;border:3px solid var(--gold);
+        display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;
+      }
+      .boss .bic{
+        width:58px;height:58px;border-radius:16px;background:var(--gold-bright);color:#231a02;
+        display:grid;place-items:center;flex:none;
+      }
+      .boss h3{font-size:1.25rem;color:#fff}
+      .boss .chap{font-family:"Space Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright);font-weight:700}
+      .boss p{margin:4px 0 0;color:#c9cfe6;font-size:.94rem;max-width:40rem}
+      .boss .pts{font-family:"Space Mono",monospace;font-weight:700;text-align:right;color:var(--gold-bright);font-size:1.05rem;white-space:nowrap}
+      .boss .pts small{display:block;color:#c9cfe6;font-weight:400;font-size:.68rem;letter-spacing:.08em}
+
+      /* ---------- Player ---------- */
+      #player{display:none;padding:34px 0 60px}
+      #player.open{display:block}
+      .player-shell{max-width:820px;margin:0 auto}
+      .player-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+      .player-top .chap{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+      .player-top h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800}
+      .btn-exit{
+        margin-left:auto;background:var(--surface);border:2px solid var(--line);color:var(--ink);
+        border-radius:11px;padding:9px 16px;font-weight:700;display:inline-flex;gap:7px;align-items:center;
+      }
+      .dots{display:flex;gap:7px;margin:20px 0 6px;flex-wrap:wrap}
+      .dot{height:10px;flex:1;min-width:26px;border-radius:99px;background:var(--line)}
+      .dot.done{background:var(--teal)}
+      .dot.now{background:var(--gold-bright)}
+      .phase-label{font-family:"Space Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+      .stage{
+        margin-top:14px;background:var(--surface);border:2px solid var(--line);border-radius:22px;
+        padding:30px;box-shadow:var(--shadow);
+      }
+      .stage .lesson-kicker{display:inline-flex;gap:8px;align-items:center;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.78rem;border-radius:999px;padding:5px 13px;letter-spacing:.04em}
+      .stage .quiz-kicker{display:inline-flex;gap:8px;align-items:center;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:.78rem;border-radius:999px;padding:5px 13px;letter-spacing:.04em}
+      .stage h3{font-size:1.55rem;font-weight:800;margin:14px 0 10px}
+      .stage p{margin:0 0 12px}
+      .stage p:last-of-type{margin-bottom:0}
+      .powerup{
+        margin-top:18px;border-radius:14px;padding:15px 17px;background:var(--surface-2);
+        border:2px dashed var(--gold);font-size:.95rem;
+      }
+      .powerup strong{color:var(--gold);font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+      .stage-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;align-items:center}
+      .stage-actions .spacer{flex:1}
+      .xp-pop{font-family:"Space Mono",monospace;font-weight:700;color:var(--gold);font-size:.95rem}
+      .opts{display:grid;gap:11px;margin-top:18px}
+      .opt{
+        text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;
+        padding:15px 17px;font-size:1rem;display:flex;gap:12px;align-items:flex-start;width:100%;
+        transition:border-color .12s ease, background .12s ease;color:var(--ink);
+      }
+      .opt:hover:not(:disabled){border-color:var(--gold)}
+      .opt .letter{
+        font-family:"Space Mono",monospace;font-weight:700;flex:none;width:27px;height:27px;border-radius:8px;
+        background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:.85rem;
+      }
+      .opt.correct{border-color:var(--green);background:var(--green-soft)}
+      .opt.correct .letter{background:var(--green);border-color:var(--green);color:#fff}
+      .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+      .opt.wrong .letter{background:var(--red);border-color:var(--red);color:#fff}
+      .opt:disabled{cursor:default;opacity:1}
+      .opt.dim{opacity:.55}
+      .feedback{
+        display:none;margin-top:18px;border-radius:14px;padding:15px 17px;font-size:.96rem;
+      }
+      .feedback.show{display:block}
+      .feedback.good{background:var(--green-soft);border:2px solid var(--green)}
+      .feedback.bad{background:var(--red-soft);border:2px solid var(--red)}
+      .feedback strong{display:block;margin-bottom:3px}
+      /* results */
+      .results{text-align:center;padding:8px 0}
+      .results .big-stars{font-size:2.6rem;letter-spacing:8px;color:var(--line);margin:8px 0 2px}
+      .results .big-stars .on{color:var(--gold-bright)}
+      .results h3{font-size:1.9rem}
+      .badge-earned{
+        display:inline-flex;align-items:center;gap:10px;margin-top:16px;
+        background:var(--navy);color:var(--gold-bright);border-radius:999px;padding:10px 20px;
+        font-weight:700;border:2px solid var(--gold);
+      }
+      .score-line{font-family:"Space Mono",monospace;color:var(--muted);margin-top:10px}
+      .confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+      .confetti i{position:absolute;top:-14px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
+      @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+      @media (prefers-reduced-motion: reduce){
+        .confetti{display:none}
+        html{scroll-behavior:auto}
+        *{transition:none !important;animation:none !important}
+      }
+
+      /* ---------- HQ / syllabus ---------- */
+      .hq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+      .hq-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:20px}
+      .hq-card h3{font-size:1.05rem;margin:0 0 10px;display:flex;gap:9px;align-items:center}
+      .hq-card h3 .ic{color:var(--gold);display:grid;place-items:center}
+      .hq-card p,.hq-card li{font-size:.94rem;color:var(--muted)}
+      .hq-card p{margin:0 0 8px}
+      .hq-card ul{margin:0;padding-left:18px}
+      .hq-card li{margin-bottom:5px}
+      .hq-card strong{color:var(--ink)}
+      table.grades{width:100%;border-collapse:collapse;font-size:.95rem}
+      table.grades th,table.grades td{padding:9px 10px;text-align:left;border-bottom:1.5px solid var(--line)}
+      table.grades th{font-family:"Space Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+      table.grades td.num,table.grades th.num{text-align:right;font-family:"Space Mono",monospace}
+      table.grades tr.total td{font-weight:700;border-bottom:none;color:var(--ink)}
+      .scale-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .scale-row span{font-family:"Space Mono",monospace;font-size:.8rem;font-weight:700;background:var(--bg-soft);border:1.5px solid var(--line);border-radius:9px;padding:5px 11px}
+      .wide-card{grid-column:1/-1}
+      .assign-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+      .assign-grid div{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px}
+      .assign-grid strong{display:block;color:var(--ink);margin-bottom:2px}
+      .assign-grid p{margin:0}
+
+      footer{margin-top:56px;border-top:2px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.88rem}
+      footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+
+      @media (max-width:960px){
+        .hero-grid{grid-template-columns:1fr}
+        .howto-grid{grid-template-columns:repeat(2,1fr)}
+        .hq-grid{grid-template-columns:1fr 1fr}
+      }
+      @media (max-width:640px){
+        body{font-size:16px}
+        .howto-grid{grid-template-columns:1fr}
+        .hq-grid{grid-template-columns:1fr}
+        .assign-grid{grid-template-columns:1fr}
+        .ep{grid-template-columns:60px 1fr;padding:16px}
+        .ep::before{left:45px}
+        .ep-medal{width:48px;height:48px}
+        .ep-medal .n{font-size:1.1rem}
+        .ep-side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
+        .boss{grid-template-columns:1fr}
+        .boss .pts{text-align:left}
+        .stage{padding:22px 18px}
+        .levelbar{display:none}
+        table.grades th:nth-child(2),table.grades td:nth-child(2){display:none}
+      }
+
+      /* ---------- Episode 1 fun pass: Dr. K, pages, games, badges, certificate ---------- */
+      .drk-intro{background:var(--gold-soft);border:2px solid var(--gold);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+      .drk-intro strong{display:block;color:var(--gold);font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+      .drk-outro{background:var(--teal-soft);border:2px solid var(--teal);border-radius:var(--radius);padding:16px 18px;margin-top:20px;text-align:left}
+      .drk-aside{border-left:4px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 12px 12px 0;font-style:italic;margin-top:14px}
+      .viz{margin-top:16px}
+      .viz-flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .viz-step{background:var(--bg-soft);border:2px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:700}
+      .viz-arrow{color:var(--gold);font-weight:700}
+      .viz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      .viz-card{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:13px 14px}
+      .viz-card b{display:block;margin-bottom:3px}
+      .viz-card span{color:var(--muted);font-size:.9rem}
+      .viz-vs{display:flex;gap:8px;flex-wrap:wrap}
+      .viz-v{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
+      .viz-v span{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+      .viz-v.gold{border-color:var(--gold);background:var(--gold-soft)}
+      .viz-sent{background:var(--surface);border:2px dashed var(--gold);border-radius:12px;padding:14px 16px}
+      .game{margin-top:20px;background:var(--bg-soft);border:2px solid var(--line);border-radius:var(--radius);padding:18px}
+      .game h4{margin:0 0 6px}
+      .game .gintro{color:var(--muted);margin:0 0 14px}
+      .gitem{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+      .gitem>span:first-child{flex:1;min-width:200px}
+      .gbtn{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:700;cursor:pointer}
+      .gbtn:hover{border-color:var(--gold)}
+      .gbtn.sel{background:var(--gold);color:#231a02;border-color:var(--gold)}
+      .gbtn:disabled{cursor:default;opacity:1}
+      .gitem.ok{border-color:var(--green);background:var(--green-soft)}
+      .gitem.no{border-color:var(--red)}
+      .gwhy{font-size:.9rem;color:var(--muted);width:100%}
+      .ggroup{margin-bottom:12px}
+      .ggroup>strong{display:block;margin-bottom:6px}
+      .ggroup.ok>strong{color:var(--green)}
+      .gdone{background:var(--green-soft);border:2px solid var(--green);border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:700}
+      .badge-shelf{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+      .badge-chip{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
+      .badge-chip.got{border-color:var(--gold);background:var(--gold-soft)}
+      .badge-chip.miss{opacity:.55}
+      .badge-chip small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+      .cert-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+      .cert-row label{font-weight:700}
+      .cert-row input{padding:9px 12px;border:2px solid var(--line);border-radius:10px;font-size:1rem;max-width:280px;width:100%}
+      .shelf{text-align:left;max-width:640px;margin:22px auto 0;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+      .shelf h4{margin:0 0 4px}
+      .shelf .snote{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+      .shelf a{display:block;text-decoration:none;color:var(--ink);border-top:1.5px solid var(--line);padding:10px 0}
+      .shelf a:hover{color:var(--gold)}
+      .shelf a b{display:block}
+      .shelf a span{color:var(--muted);font-size:.88rem}
+      .shelf .kind{font-family:"Space Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+      .ep-badge{font-family:"Space Mono",monospace;font-size:.72rem;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+      #cert-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;overflow:auto;padding:24px}
+      #cert-overlay.open{display:block}
+      .cert{background:#fff;color:#111;max-width:720px;margin:24px auto;padding:44px 48px;border-radius:8px;text-align:center}
+      .cert .c-kicker{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#666}
+      .cert h2{font-size:2rem;margin:10px 0}
+      .cert .c-name{font-size:1.6rem;font-weight:700;margin:8px 0}
+      .cert .c-badge{display:inline-block;border:3px solid #b8860b;color:#7a5b00;border-radius:999px;padding:8px 22px;font-weight:700;margin:12px 0}
+      .cert .sig{margin-top:30px;border-top:2px solid #111;padding-top:10px}
+      .cert .c-foot{color:#666;font-size:.85rem;margin-top:18px}
+      .cert-actions{display:flex;gap:10px;justify-content:center;margin-top:16px}
+      @media print{
+        body *{visibility:hidden}
+        #cert-overlay,#cert-overlay *{visibility:visible}
+        #cert-overlay{position:absolute;inset:0;background:#fff;padding:0}
+        .cert{margin:0;max-width:none;box-shadow:none}
+        .cert-actions{display:none !important}
+      }
+    
+      /* ---------- MSBA Orientation visuals (inline SVG / vanilla JS, no libraries) ---------- */
+      .viz-wrap{margin:18px 0;padding:16px 16px 14px;border:1px solid #e3d9c2;border-radius:12px;background:#fffdf7;max-width:100%;box-sizing:border-box}
+      .viz-title{font-weight:700;font-size:1rem;color:#1f3a5f;margin-bottom:10px}
+      .viz-chart{max-width:560px;margin:0 auto}
+      .viz-chart svg{width:100%;height:auto;display:block}
+      .viz-controls{margin:12px 0 4px}
+      .viz-controls label{display:block;font-weight:700;font-size:.92rem;margin:10px 0 2px;color:#2b2620}
+      .viz-controls label output{font-weight:700;color:#0d9488}
+      .viz-controls input[type="range"]{width:100%;min-height:44px;accent-color:#0d9488;cursor:pointer}
+      .viz-btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+      .viz-btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid #0d9488;background:#fff;color:#0d9488;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+      .viz-btn[aria-pressed="true"]{background:#0d9488;color:#fff}
+      .viz-btn:hover{background:#e6f4f2}
+      .viz-btn[aria-pressed="true"]:hover{background:#0b7a71}
+      .viz-btn:disabled{opacity:.45;cursor:default}
+      .viz-readout{margin:10px 0 2px;font-size:.98rem;font-weight:700;color:#1f3a5f}
+      .viz-cap{font-size:.92rem;color:#6b6257;margin:10px 0 0;line-height:1.5}
+      .viz-sub{font-weight:700;font-size:.9rem;color:#2b2620;margin:14px 0 6px}
+      .viz-chiprow{display:flex;gap:8px;flex-wrap:wrap}
+      .viz-chip{min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid #c9bfa8;background:#fff;color:#2b2620;font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit;text-align:left}
+      .viz-chip[aria-pressed="true"]{background:#0d9488;border-color:#0d9488;color:#fff}
+      .viz-chip:hover{border-color:#0d9488}
+      .viz-chip:disabled{opacity:.55;cursor:default}
+      .viz-chip.viz-done{border-color:#0d9488;background:#e6f4f2;color:#0d6b63}
+      .viz-check{display:block;width:100%;min-height:44px;padding:10px 12px 10px 44px;margin:0 0 8px;border-radius:10px;border:1.5px solid #c9bfa8;background:#fff;color:#2b2620;font-size:.95rem;cursor:pointer;font-family:inherit;text-align:left;position:relative}
+      .viz-check::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:2px solid #0d9488;border-radius:5px;background:#fff;box-sizing:border-box}
+      .viz-check[aria-pressed="true"]{background:#e6f4f2;border-color:#0d9488}
+      .viz-check[aria-pressed="true"]::before{background:#0d9488 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4 10.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/></svg>") center/14px no-repeat}
+      .viz-gre{margin-top:6px}
+      .viz-note{margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:#fdf6e0;border:1px solid #b8860b;font-size:.93rem;line-height:1.5;color:#2b2620}
+      .viz-list{margin:10px 0 2px;font-size:.95rem;line-height:1.55;color:#2b2620}
+      .viz-list div{padding:6px 0;border-bottom:1px solid #efe8d6}
+      .viz-list div:last-child{border-bottom:none}
+      .viz-contactlist{font-size:.9rem}
+      .viz-flow{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+      .viz-arrow{text-align:center;font-size:1.3rem;color:#0d9488;line-height:1.2}
+      .viz-step{min-height:44px;padding:12px 14px;border-radius:10px;border:1.5px solid #c9bfa8;background:#fff;color:#2b2620;cursor:pointer;font-family:inherit;text-align:left}
+      .viz-step strong{display:block;font-size:1rem;color:#1f3a5f}
+      .viz-step span{font-size:.9rem;color:#6b6257}
+      .viz-step[aria-pressed="true"]{background:#e6f4f2;border-color:#0d9488}
+      .viz-step-sql{border-style:dashed}
+      .viz-input{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1.5px solid #0d9488;font-size:1rem;font-family:inherit;box-sizing:border-box;margin:8px 0}
+      .viz-steptext{font-size:.98rem;line-height:1.55;color:#2b2620}
+      .viz-steptext strong{color:#1f3a5f}
+      @media (max-width:520px){
+        .viz-wrap{padding:14px 12px 12px}
+        .viz-chip{font-size:.85rem}
+      }
+
+      </style>
+  </head>
+  <body>
+    <!-- ================= HUD ================= -->
+    <header class="hud">
+      <div class="wrap hud-inner">
+        <div class="hud-brand">
+          <span class="crest" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>
+          </span>
+          <span>MSBA Orientation<small>University of Tulsa · The Orientation Quest</small></span>
+        </div>
+        <div class="hud-stats" aria-label="Your progress">
+          <span class="chip" title="Your level">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <span id="hud-level">Level 1 · New Arrival</span>
+            <span class="levelbar" aria-hidden="true"><i id="hud-levelbar" style="width:0%"></i></span>
+          </span>
+          <span class="chip xp" title="Experience points">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+            <span id="hud-xp">0 XP</span>
+          </span>
+          <span class="chip" title="Episodes cleared">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 5h13l-2.5 4L17 13H4"/></svg>
+            <span id="hud-cleared">0 / 8 cleared</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="kicker">8 Episodes · University of Tulsa MSBA</span>
+            <h1>MSBA Orientation:<br /><span class="quest">The Orientation Quest</span></h1>
+            <p class="sub">The University of Tulsa's Master of Science in Business Analytics, played like a game. Each episode teaches one part of the program in <strong>bite-size micro-lessons</strong>, then challenges you with checkpoint questions before you can move on. Clear all eight episodes, survive two boss battles, and level up from New Arrival to MSBA Orientation Master.</p>
+            <div class="hero-cta">
+              <button class="btn btn-gold" id="btn-start" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                <span id="btn-start-label">Start Episode 1</span>
+              </button>
+              <a class="btn btn-ghost" href="#hq">Quest HQ</a>
+            </div>
+            <div class="hero-facts">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> 8 episodes · play in order</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5z"/></svg> TU Bulletin 2026–2027 + Incoming Students deck</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg> Prereq: curiosity (and your admission letter)</span>
+            </div>
+          </div>
+          <figure class="hero-art" style="margin:0">
+            <img src="assets/quest-map.webp" alt="Illustrated quest map: a golden trail winding toward a sun, with eight checkpoint flags for the eight episodes" width="2352" height="1008" />
+            <figcaption>THE TRAIL AHEAD — 8 CHECKPOINTS FROM WELCOME TO ARRIVAL</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT PLAYS ================= -->
+      <section class="howto">
+        <div class="wrap">
+          <div class="section-head" style="margin-top:0">
+            <h2>How the quest works</h2>
+            <p>Learn a little, prove it, earn rewards — repeat.</p>
+          </div>
+          <div class="howto-grid">
+            <div class="how-card">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5z"/><path d="M8 8h8M8 12h5"/></svg></div>
+              <div class="stepnum">Step 1 · Learn</div>
+              <h3>Micro-lessons</h3>
+              <p>Every episode opens with three short, focused lessons — one concept each, with a real business example. No 40-slide decks.</p>
+            </div>
+            <div class="how-card">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1112 12.5V14"/><circle cx="12" cy="17.4" r=".4" fill="currentColor"/></svg></div>
+              <div class="stepnum">Step 2 · Prove it</div>
+              <h3>Checkpoint questions</h3>
+              <p>Three questions per episode with instant feedback and explanations — the same style as the program's own orientation — short, with the numbers shown.</p>
+            </div>
+            <div class="how-card">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div>
+              <div class="stepnum">Step 3 · Level up</div>
+              <h3>XP, stars &amp; badges</h3>
+              <p>Earn XP for every lesson and correct answer, collect a badge per episode, and climb from New Arrival to MSBA Orientation Master.</p>
+            </div>
+            <div class="how-card">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0z"/><path d="M7 6H4a2 2 0 002 4h1M17 6h3a2 2 0 01-2 4h-1"/></svg></div>
+              <div class="stepnum">Step 4 · Boss battles</div>
+              <h3>Midterm &amp; Final</h3>
+              <p>The Midterm boss battle guards the trail after Episode 4 (Episodes 1–4); the Final waits at the end after Episode 8 (Episodes 5–8). Both are practice only — nothing here is graded.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EPISODE MAP ================= -->
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Episode map</h2>
+            <p>Clear an episode to unlock the next checkpoint on the trail.</p>
+          </div>
+          <div class="trail" id="trail"></div>
+        </div>
+      </section>
+
+      <!-- ================= COURSE HQ ================= -->
+      <section id="hq">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Quest HQ</h2>
+            <p>The big picture behind the game — the program, the episodes, and how orientation fits around it.</p>
+          </div>
+          <div class="hq-grid">
+            <div class="hq-card wide-card">
+              <h3>The episode map</h3>
+              <p>Eight episodes, in the order a new student actually needs them. Play them in sequence — each one unlocks the next. This site is organized by the questions incoming students ask, not by week.</p>
+              <ul>
+                <li><strong>Episode 1 — Welcome to the MSBA</strong> · The degree in one picture: 30 credits, evenings, 16 months</li>
+                <li><strong>Episode 2 — Getting In &amp; Getting Started</strong> · Admission, scholarships, assistantships</li>
+                <li><strong>Episode 3 — The Core Seven</strong> · The 7 required courses, when each runs, and what each teaches</li>
+                <li><strong>Episode 4 — Build Your Focus</strong> · 9 elective credits and the focus areas they can build</li>
+                <li><strong>★ Midterm Boss Battle</strong> · Covers Episodes 1–4 — the practice boss battle after Episode 4</li>
+                <li><strong>Episode 5 — Your Timeline</strong> · Fall Start, 1-Year Intensive, Spring Start</li>
+                <li><strong>Episode 6 — The Practicum</strong> · QM 7083: internship, project, or faculty research — no thesis</li>
+                <li><strong>Episode 7 — Registering &amp; Harvey</strong> · Self Service, the Approved tag, and the trainings</li>
+                <li><strong>Episode 8 — Arriving &amp; Thriving</strong> · Arrival, campus life, and who to call</li>
+                <li><strong>★ Final Boss Battle</strong> · Covers Episodes 5–8 — the practice boss battle after Episode 8</li>
+              </ul>
+            </div>
+            <div class="hq-card">
+              <h3>The sources</h3>
+              <p>This orientation is built from two official sources: the <strong><a href="https://bulletin.utulsa.edu/preview_program.php?catoid=57&amp;poid=8378&amp;returnto=3119">University of Tulsa 2026–2027 Graduate Bulletin — Business Analytics, M.S.B.A.</a></strong> (the authority on the degree: 30 credits, 7 core courses, 9 elective hours, admission, timing) and the <strong>MSBA Incoming Students deck</strong> presented by Dr. K (the practical detail: semesters, sequences, registration steps, arrival guide).</p>
+              <p>Where the two disagree, the Bulletin wins. The deck's elective groupings are additional to the Bulletin's list of 22 suggested electives, and the deck's semester notes are the source for when each course runs.</p>
+            </div>
+            <div class="hq-card">
+              <h3>The degree at a glance</h3>
+              <ul>
+                <li><strong>30 credit hours</strong> — 21 core (7 courses) + 9 elective (3–4 courses)</li>
+                <li><strong>No thesis</strong> — the practicum (QM 7083, summer) is the hands-on piece</li>
+                <li><strong>Evening classes</strong>, built for working professionals and full-time students</li>
+                <li><strong>16 months</strong> full-time from a fall start; a 1-year intensive path is possible</li>
+                <li><strong>6 years</strong> to finish, at a <strong>3.0 GPA</strong> minimum</li>
+                <li><strong>STEM-designated</strong> — up to <strong>36 months OPT</strong> for international graduates</li>
+              </ul>
+            </div>
+            <div class="hq-card">
+              <h3>Quest facts</h3>
+              <ul>
+                <li><strong>8 episodes</strong>, 3 micro-lessons + 3 checkpoint questions each</li>
+                <li><strong>120 XP per episode</strong> — 960 XP in total, stars = checkpoint score</li>
+                <li>Play in order; each episode unlocks the next</li>
+                <li><strong>No graded work exists for this quest.</strong> Nothing here is an exam, a mark, or a course requirement — it is orientation, for its own sake.</li>
+                <li>Progress lives in your browser session only; nothing is uploaded or stored anywhere</li>
+              </ul>
+            </div>
+            <div class="hq-card wide-card">
+              <h3>What you'll be able to do</h3>
+              <div class="assign-grid">
+                <div><strong>Explain the degree</strong><p>30 credits, 7 core courses, 9 elective hours — and why TU: 90%+ placement, cohorts under 20, STEM OPT.</p></div>
+                <div><strong>Apply with confidence</strong><p>GPA 3.0, a basic statistics course, GRE/GMAT optional — and how scholarships and assistantships work.</p></div>
+                <div><strong>Read the core</strong><p>Which of the seven runs when, and which teaches descriptive, predictive, or prescriptive analytics.</p></div>
+                <div><strong>Build a focus</strong><p>Pick 9 elective credits that add up to a focus area — marketing, finance, healthcare, energy, AI, and more.</p></div>
+                <div><strong>Plan your timeline</strong><p>Fall Start, 1-Year Intensive, or Spring Start — and the plan of study you build with the Program Director.</p></div>
+              </div>
+            </div>
+            <div class="hq-card">
+              <h3>Two courses already have quests</h3>
+              <p>Two of the program's courses already have their own micro-learning sites, and this orientation links to them: <strong><a href="https://mktopuz.github.io/scholarchecktu/foundations-of-analytics/">QM 7073 Foundations of Analytics</a></strong> and <strong><a href="https://mktopuz.github.io/scholarchecktu/operations-management/">MBA 7033 Operations Management</a></strong> (an elective). When you reach those courses, the quests are waiting.</p>
+            </div>
+            <div class="hq-card">
+              <h3>How orientation fits around this site</h3>
+              <p>This site is an <strong>orientation companion, not a course</strong>. There is no syllabus, no instructor, no deadline, and no grade. The two boss battles are practice checkpoints inside the game: they test what you have learned so far, and the only person who sees the result is you.</p>
+              <p>For the real thing, the Bulletin is one tap away — and your first real step is the personalized plan of study you build with the MSBA Program Director before you enroll.</p>
+            </div>
+            <div class="hq-card wide-card">
+              <h3>Meet the MSBA crew</h3>
+              <p>Dr. K hosts the quest, but each episode has a character who will walk you through one part of starting the MSBA. Learn their names and you'll remember their lessons.</p>
+              <div class="assign-grid">
+                <div><strong>Captain Cane</strong><p>Episode 1 — welcomes you to the MSBA: 30 credits, evening classes, and 16 months to a degree built on AI.</p></div>
+                <div><strong>Ada Apply</strong><p>Episode 2 — walks through admission, scholarships and assistantships, and where to apply.</p></div>
+                <div><strong>Corey Curriculum</strong><p>Episode 3 — maps the Core Seven: seven required courses, their semesters, and the tools each one teaches.</p></div>
+                <div><strong>Fiona Focus</strong><p>Episode 4 — builds your focus area from 9 elective credits and 22 suggested courses.</p></div>
+                <div><strong>Tina Timeline</strong><p>Episode 5 — lays out the three paths to graduation: Fall Start, the 1-Year Intensive, and Spring Start.</p></div>
+                <div><strong>Pia Practicum</strong><p>Episode 6 — takes you inside QM 7083: summer, real business data, and three ways to do it.</p></div>
+                <div><strong>Harvey Helper</strong><p>Episode 7 — shows you how to register in Self Service, and where Harvey lives.</p></div>
+                <div><strong>Ivy International</strong><p>Episode 8 — guides your arrival: documents, ISS check-in, housing, insurance and safety.</p></div>
+              </div>
+            </div>
+            <div class="hq-card wide-card">
+              <h3>Where it gets tricky — and why that's normal</h3>
+              <div class="assign-grid">
+                <div><strong>Elective credits are not all 3</strong><p>Most electives are 3 credits, but QM 7111 is 1 credit and QM 7402 is 2 — so 9 elective credits can take 3 or 4 courses. Count credits, not courses.</p></div>
+                <div><strong>The Approved tag decides registration</strong><p>If a course has no Approved tag, it will not register — check the Advising tab and request a review instead of guessing.</p></div>
+                <div><strong>Spring starts need proof first</strong><p>Spring admits must show proof of R and Python training before enrollment — line that up before you arrive.</p></div>
+                <div><strong>The practicum has a gate</strong><p>QM 7083 needs 9 graduate-level QM credits first. Plan your first two terms so the gate is open by summer.</p></div>
+                <div><strong>Hand luggage is for documents</strong><p>Passport, visa, signed I-20, admission letter — in your hand luggage, never in a checked bag. Fruit, meat and sharp tools stay home.</p></div>
+              </div>
+            </div>
+            <div class="hq-card wide-card">
+              <h3>Key contacts</h3>
+              <div class="assign-grid">
+                <div><strong>Graduate admissions</strong><p><a href="mailto:grad@utulsa.edu">grad@utulsa.edu</a> · Apply at <a href="https://go-apply.utulsa.edu/apply/">go-apply.utulsa.edu</a></p></div>
+                <div><strong>International Student Services</strong><p>Hardesty Hall, 1st Floor · +1 918-631-2329</p></div>
+                <div><strong>Hurricane Health Center</strong><p>Holmes Student Center · +1 918-631-2241</p></div>
+                <div><strong>Parking &amp; Card Services</strong><p>Student Union · +1 918-631-3550</p></div>
+                <div><strong>Campus Security (24/7, emergency)</strong><p>Fisher Hall, 1st Floor · +1 918-631-5555</p></div>
+                <div><strong>Graduate School Office</strong><p>Lorton Hall · +1 918-631-2336</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap">
+          <span><strong>MSBA Orientation</strong> — Collins College of Business, The University of Tulsa</span>
+          <span>Orientation companion — no graded work. Sources: the TU Bulletin and the Incoming Students deck.</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ================= PLAYER ================= -->
+    <section id="player" aria-live="polite">
+      <div class="wrap player-shell">
+        <div class="player-top">
+          <div>
+            <div class="chap" id="p-chap"></div>
+            <h2 id="p-title"></h2>
+          </div>
+          <button class="btn-exit" id="btn-exit" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            Exit to map
+          </button>
+        </div>
+        <div class="dots" id="p-dots" aria-hidden="true"></div>
+        <div class="phase-label" id="p-phase"></div>
+        <div class="stage" id="p-stage"></div>
+      </div>
+    </section>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+      <div id="cert-overlay" role="dialog" aria-label="Badge certificate">
+        <div class="cert">
+          <div class="c-kicker">MSBA Orientation</div>
+          <h2>Certificate of Achievement</h2>
+          <p>This badge is awarded to</p>
+          <div class="c-name" id="cert-name">An MSBA Orientation player</div>
+          <p>for completing <strong id="cert-ep">Episode 1</strong></p>
+          <div class="c-badge" id="cert-badge">Framing Badge</div>
+          <p id="cert-score"></p>
+          <p id="cert-bonus"></p>
+          <p id="cert-date"></p>
+          <div class="sig">Dr. K<br><small>MSBA Orientation · University of Tulsa</small></div>
+          <p class="c-foot">Orientation companion — no graded work.</p>
+        </div>
+        <div class="cert-actions">
+          <button class="btn btn-gold" id="btn-cert-print" type="button">Print / Save as PDF</button>
+          <button class="btn btn-ghost" id="btn-cert-close" type="button">Close</button>
+        </div>
+      </div>
+    <script>
+      /* ============================================================
+         EPISODE DATA — micro-lessons + checkpoint questions
+         ============================================================ */
+      var EPISODES = [{"n": 1, "title": "Welcome to the MSBA", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Welcome Badge", "tags": ["30 credits", "Why TU", "STEM & OPT"], "lessons": [{"h": "What the MSBA Is \u2014 30 Credits of Analytics", "body": ["The MSBA is a professional master's degree focused on the analysis and interpretation of big data in business settings. You'll work with state-of-the-art tools and modeling, using quantitative and computational approaches on structured, unstructured and emerging data. The degree builds a strong foundation in AI and advanced analytics \u2014 machine learning and generative AI designed, evaluated and responsibly applied.", "The degree is <strong>30 credit hours</strong> in total: 21 hours of required core courses (seven courses at 3 hours each) and 9 hours of electives you choose. Try the credit builder below to see how the two blocks add up to 30. There is no thesis \u2014 instead, the core includes a hands-on practicum, which gets its own episode later.", "Courses are offered in the <strong>evenings</strong>, so the program fits working professionals as well as full-time on-campus students. Full-time students can finish in 16 months, and occasional weekend-long workshops or seminars may be part of the program. Everything in this quest is orientation, not a test \u2014 take it at your own pace."], "tip": "Dr. K's shortcut: 21 core + 9 electives = 30. If a number ever doesn't add to 30, something is off \u2014 check the plan.", "pages": [{"h": "What the MSBA Is \u2014 30 Credits of Analytics", "body": ["The MSBA is a professional master's degree focused on the analysis and interpretation of big data in business settings. You'll work with state-of-the-art tools and modeling, using quantitative and computational approaches on structured, unstructured and emerging data. The degree builds a strong foundation in AI and advanced analytics \u2014 machine learning and generative AI designed, evaluated and responsibly applied."]}, {"h": "What the MSBA Is \u2014 30 Credits of Analytics", "body": ["The degree is <strong>30 credit hours</strong> in total: 21 hours of required core courses (seven courses at 3 hours each) and 9 hours of electives you choose. Try the credit builder below to see how the two blocks add up to 30. There is no thesis \u2014 instead, the core includes a hands-on practicum, which gets its own episode later."], "visual": "credits"}, {"h": "What the MSBA Is \u2014 30 Credits of Analytics", "body": ["Courses are offered in the <strong>evenings</strong>, so the program fits working professionals as well as full-time on-campus students. Full-time students can finish in 16 months, and occasional weekend-long workshops or seminars may be part of the program. Everything in this quest is orientation, not a test \u2014 take it at your own pace."]}]}, {"h": "Why Students Choose TU", "body": ["TU reports <strong>90%+ job placement</strong>, including for international students, and MSBA alumni work at Microsoft, Amazon, AA, BOK and Williams. The program's small cohorts \u2014 fewer than 20 students \u2014 mean individualized guidance from faculty who know your name and your goals.", "The program is <strong>STEM-designated</strong>, so international graduates can work in the U.S. for up to 36 months on OPT after finishing. AI is woven through the whole degree: you'll learn descriptive, predictive and prescriptive analytics, and work with tools including R, Python, SQL and Tableau, plus AI Lab resources.", "The practicum gives you a real-world project with industry data to showcase to employers, and faculty research opportunities include mental-health diagnostics using AI, human-trafficking analytics and financial-fraud analytics. This is a degree built to be used, not just studied."], "tip": "Small cohorts are the quiet superpower here \u2014 fewer than 20 classmates means your professors actually know your work."}, {"h": "What You'll Be Able to Do", "body": ["The program has three learning outcomes, and they shape every course. First, you'll develop, analyze and apply <strong>descriptive, predictive and prescriptive</strong> techniques to real business problems. Second, you'll build proficiency with analytics programming, data management, data visualization and quantitative analysis.", "Third, you'll learn to <strong>communicate analytics results</strong> to audiences with different levels of analytic background \u2014 because a brilliant analysis that nobody understands helps nobody. That communication skill is practiced in the practicum and in project work across the program.", "You'll also weigh the organizational, strategic and project-management side of analytics: governance, ethics, risk and impact. The MSBA is not just about building models \u2014 it's about building models responsibly, and knowing when and how to use them."], "tip": "If you can explain your model to a non-technical manager, you understand it. If you can't, keep working.", "pages": [{"h": "What You'll Be Able to Do", "body": ["The program has three learning outcomes, and they shape every course. First, you'll develop, analyze and apply <strong>descriptive, predictive and prescriptive</strong> techniques to real business problems. Second, you'll build proficiency with analytics programming, data management, data visualization and quantitative analysis."]}, {"h": "What You'll Be Able to Do", "body": ["Third, you'll learn to <strong>communicate analytics results</strong> to audiences with different levels of analytic background \u2014 because a brilliant analysis that nobody understands helps nobody. That communication skill is practiced in the practicum and in project work across the program."]}, {"h": "What You'll Be Able to Do", "body": ["You'll also weigh the organizational, strategic and project-management side of analytics: governance, ethics, risk and impact. The MSBA is not just about building models \u2014 it's about building models responsibly, and knowing when and how to use them."]}], "game": {"done": "Captain Cane approves: 30 credits, evenings, 16 months \u2014 welcome to the MSBA.", "groups": [{"a": 0, "hint": "21 core + 9 electives.", "label": "The MSBA is", "options": ["30 credit hours", "21 credit hours", "36 credit hours"]}, {"a": 0, "hint": "Built for working professionals.", "label": "Classes are offered in the", "options": ["Evenings", "Mornings only", "Weekends only"]}, {"a": 0, "hint": "Fall entrants, full-time.", "label": "Full-time students finish in", "options": ["16 months", "6 months", "3 years"]}], "intro": "Captain Cane has three facts about the MSBA to pin down. Build the welcome, piece by piece.", "sentence": "The MSBA is 30 credit hours, classes are offered in the evenings \u2014 and full-time students finish in 16 months.", "title": "Dr. K Challenge: Captain Cane's welcome check", "type": "build"}}], "quiz": [{"a": 1, "opts": ["21", "30", "36", "16"], "q": "How many total credit hours is the MSBA?", "why": "The degree is 30 credit hours in total: 21 core hours plus 9 elective hours."}, {"a": 2, "opts": ["50%", "75%", "90%+", "100%"], "q": "What is the reported job placement rate for TU MSBA students?", "why": "TU reports 90%+ job placement, including for international students."}, {"a": 2, "opts": ["12 months", "24 months", "36 months", "6 months"], "q": "How long can international MSBA graduates work in the U.S. on OPT?", "why": "The program is STEM-designated, so international graduates can work for up to 36 months on OPT."}], "host": "Dr. K", "intro": "<p>Welcome to the MSBA Orientation Quest! I'm Dr. K, and Captain Cane is here to show you around the Master of Science in Business Analytics at the University of Tulsa. In this episode you'll learn what the degree is, how its 30 credits fit together, and why students choose TU \u2014 then we'll get you ready for everything that follows.</p>", "outro": "Welcome aboard \u2014 you now know what the MSBA is, how its 30 credits break down, and why students choose TU. Next, Ada Apply walks you through getting in: admission, scholarships and assistantships.", "blurb": "Captain Cane welcomes you to the MSBA \u2014 30 credits, evening classes, and a 16-month path to a degree built on AI and advanced analytics."}, {"n": 2, "title": "Getting In & Getting Started", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Admitted Badge", "tags": ["Admission", "Scholarships", "Assistantships"], "lessons": [{"h": "Admission: What the Committee Looks For", "body": ["Admission starts with a <strong>baccalaureate degree</strong> with an overall GPA of 3.0, in a complementary discipline such as business, engineering or science, from a regionally accredited university. Applicants from other fields are considered if they have 5 or more years of technical work experience.", "One prerequisite is firm: a <strong>basic statistics course</strong> at college or university level is required before you start. The committee reviews each application holistically \u2014 achievement, motivation, work experience and qualifications \u2014 and an interview may be requested.", "The <strong>GRE/GMAT is optional</strong>: it is not required for admission, though strong scores may strengthen a scholarship case. The Graduate School and the Collins College of Business each have their own admission requirements, described in their Bulletin sections."], "tip": "Ada's rule: if your background isn't business, engineering or science, five-plus years of technical work can still open the door.", "pages": [{"h": "Admission: What the Committee Looks For", "body": ["Admission starts with a <strong>baccalaureate degree</strong> with an overall GPA of 3.0, in a complementary discipline such as business, engineering or science, from a regionally accredited university. Applicants from other fields are considered if they have 5 or more years of technical work experience."]}, {"h": "Admission: What the Committee Looks For", "body": ["One prerequisite is firm: a <strong>basic statistics course</strong> at college or university level is required before you start. The committee reviews each application holistically \u2014 achievement, motivation, work experience and qualifications \u2014 and an interview may be requested."]}, {"h": "Admission: What the Committee Looks For", "body": ["The <strong>GRE/GMAT is optional</strong>: it is not required for admission, though strong scores may strengthen a scholarship case. The Graduate School and the Collins College of Business each have their own admission requirements, described in their Bulletin sections."]}]}, {"h": "Scholarships and Assistantships", "body": ["Admitted students are <strong>automatically considered</strong> for scholarships \u2014 there is no separate scholarship application. Awards are merit-based, and the criteria include undergraduate GPA and program ranking, program readiness (professional achievement and leadership), and test scores in quantitative reasoning and analytical writing, which are optional.", "<strong>Assistantships in the MSBA itself are limited.</strong> After your first semester, you may apply for assistantships in other departments or research centers, and you can sign up for the Administrative Assistantships emailing list to hear about openings.", "Use the checklist below to keep the money questions straight: scholarships are automatic and merit-based; assistantships inside the MSBA are limited; other departments open up after your first semester. None of this needs a separate form from you at admission time."], "tip": "No separate scholarship form \u2014 being admitted puts you in the running automatically.", "visual": "checklist"}, {"h": "Where to Apply", "body": ["Ready to apply? The application lives at <strong>go-apply.utulsa.edu</strong>. That is the single starting point for the MSBA application, so bookmark it and go through it rather than hunting for other forms.", "Questions along the way go to the graduate advisor at <strong>grad@utulsa.edu</strong>. Ask early \u2014 a quick email can save a week of guessing about a document or a deadline.", "You can also follow the program's LinkedIn showcase at linkedin.com/showcase/tulsa-business-analytics to see what current students and alumni are doing. Orientation is the time to ask questions; once classes start, you'll be glad you did."], "tip": "Two addresses to remember: go-apply.utulsa.edu to apply, grad@utulsa.edu to ask.", "pages": [{"h": "Where to Apply", "body": ["Ready to apply? The application lives at <strong>go-apply.utulsa.edu</strong>. That is the single starting point for the MSBA application, so bookmark it and go through it rather than hunting for other forms."]}, {"h": "Where to Apply", "body": ["Questions along the way go to the graduate advisor at <strong>grad@utulsa.edu</strong>. Ask early \u2014 a quick email can save a week of guessing about a document or a deadline."]}, {"h": "Where to Apply", "body": ["You can also follow the program's LinkedIn showcase at linkedin.com/showcase/tulsa-business-analytics to see what current students and alumni are doing. Orientation is the time to ask questions; once classes start, you'll be glad you did."]}], "game": {"done": "Ada approves: 3.0, statistics, and scholarships that find you. You're ready to apply.", "groups": [{"a": 0, "hint": "A baccalaureate degree with an overall GPA of 3.0.", "label": "The expected GPA is", "options": ["3.0", "2.0", "3.8"]}, {"a": 0, "hint": "One college-level course is firm.", "label": "The required prerequisite is", "options": ["Basic statistics", "Calculus", "Accounting"]}, {"a": 0, "hint": "Admission puts you in the running.", "label": "Scholarships are", "options": ["Automatically considered, merit-based", "Applied for separately", "Only for GRE takers"]}], "intro": "Ada has three facts about getting in to pin down. Build the application, piece by piece.", "sentence": "The expected GPA is 3.0, the required prerequisite is basic statistics \u2014 and scholarships are automatically considered, merit-based.", "title": "Dr. K Challenge: Ada's application check", "type": "build"}}], "quiz": [{"a": 1, "opts": ["2.5", "3.0", "3.5", "4.0"], "q": "What overall undergraduate GPA is expected for MSBA admission?", "why": "Admission expects a baccalaureate degree with an overall GPA of 3.0."}, {"a": 1, "opts": ["Calculus", "Basic statistics", "Accounting", "Marketing"], "q": "Which prerequisite course is required before starting the MSBA?", "why": "A basic statistics course at college or university level is required."}, {"a": 1, "opts": ["Yes, always", "No, they are optional", "Only for international students", "Only for scholarships"], "q": "Are GRE/GMAT scores required for MSBA admission?", "why": "The GRE/GMAT is optional: not required for admission, though scores may strengthen a scholarship case."}], "host": "Dr. K", "intro": "<p>Welcome back! I'm Dr. K, and today Ada Apply is your guide to getting in and getting started. We'll cover what the admissions committee looks for, how scholarships work, and where to apply \u2014 so when you're ready, you'll know exactly what to do.</p>", "outro": "You now know how admission works, how scholarships are decided, and where to apply. Next, Corey Curriculum introduces the Core Seven \u2014 the seven required courses.", "blurb": "Ada Apply joins Dr. K to walk through admission \u2014 the 3.0 GPA, the statistics prerequisite, optional GRE/GMAT \u2014 plus scholarships and assistantships."}, {"n": 3, "title": "The Core Seven", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Core Seven Badge", "tags": ["7 core courses", "Semesters", "Analytics types"], "lessons": [{"h": "Seven Courses, 21 Credits", "body": ["The MSBA core is <strong>seven required courses</strong> at 3 hours each \u2014 21 credit hours in total. They are QM 7003 Business Decision Models, QM 7023 Statistics and Data Visualization, QM 7063 Data Mining and Predictive Analytics, QM 7073 Foundations of Analytics, QM 7083 Business Analytics Practicum, QM 7093 Enterprise Data Systems, and QM 7103 Analytics Programming.", "Two of these courses already have their own practice quest sites, built by Dr. K. You can explore QM 7073 Foundations of Analytics at https://mktopuz.github.io/scholarchecktu/foundations-of-analytics/ \u2014 the same game-style practice you'll find here, for the foundations course itself.", "The practicum, QM 7083, is the hands-on capstone of the core and runs in the summer; it gets a full episode of its own later in this quest. The other six courses build the skills the practicum puts to work."], "tip": "Seven courses \u00d7 3 hours = 21 core credits. Learn the codes \u2014 you'll type them into registration soon enough.", "pages": [{"h": "Seven Courses, 21 Credits", "body": ["The MSBA core is <strong>seven required courses</strong> at 3 hours each \u2014 21 credit hours in total. They are QM 7003 Business Decision Models, QM 7023 Statistics and Data Visualization, QM 7063 Data Mining and Predictive Analytics, QM 7073 Foundations of Analytics, QM 7083 Business Analytics Practicum, QM 7093 Enterprise Data Systems, and QM 7103 Analytics Programming."]}, {"h": "Seven Courses, 21 Credits", "body": ["Two of these courses already have their own practice quest sites, built by Dr. K. You can explore QM 7073 Foundations of Analytics at https://mktopuz.github.io/scholarchecktu/foundations-of-analytics/ \u2014 the same game-style practice you'll find here, for the foundations course itself."]}, {"h": "Seven Courses, 21 Credits", "body": ["The practicum, QM 7083, is the hands-on capstone of the core and runs in the summer; it gets a full episode of its own later in this quest. The other six courses build the skills the practicum puts to work."]}]}, {"h": "When Each Course Runs", "body": ["Timing matters when you plan, so here is the semester each core course runs. In the fall: QM 7003 Business Decision Models and QM 7103 Analytics Programming. QM 7023 Statistics and Data Visualization and QM 7073 Foundations of Analytics run in both fall and spring.", "In the spring: QM 7063 Data Mining and Predictive Analytics and QM 7093 Enterprise Data Systems. And in the summer: QM 7083 Business Analytics Practicum. Check the semester map below to see the whole pattern at a glance.", "Because QM 7023 and QM 7073 run in both fall and spring, they are natural first-semester courses for fall and spring starters alike \u2014 you'll see them at the front of every recommended sequence in the timeline episode."], "tip": "Fall-only courses are QM 7003 and QM 7103; spring-only are QM 7063 and QM 7093; the practicum is summer-only.", "visual": "semestermap"}, {"h": "Three Kinds of Analytics, Three Tools", "body": ["The three kinds of analytics map neatly onto three courses. <strong>Descriptive</strong> analytics \u2014 describing what happened \u2014 is QM 7023 Statistics and Data Visualization. <strong>Predictive</strong> analytics \u2014 forecasting what will happen \u2014 is QM 7063 Data Mining and Predictive Analytics. <strong>Prescriptive</strong> analytics \u2014 recommending what to do \u2014 is QM 7003 Business Decision Models. Follow the analytics flow below to see the three steps in order.", "The tools map just as neatly. You'll learn <strong>R</strong> in QM 7023, <strong>Python</strong> in QM 7063, and <strong>SQL</strong> in QM 7093 Enterprise Data Systems. Tableau is also part of the program's toolkit, along with other tools.", "Notice how the pieces fit: the course that teaches you to describe data also teaches you R; the course that teaches you to predict also teaches you Python; the course that teaches you to manage enterprise data also teaches you SQL. Each tool arrives exactly when you need it."], "tip": "Descriptive is QM 7023, predictive is QM 7063, prescriptive is QM 7003 \u2014 and R, Python and SQL follow the same three courses.", "pages": [{"h": "Three Kinds of Analytics, Three Tools", "body": ["The three kinds of analytics map neatly onto three courses. <strong>Descriptive</strong> analytics \u2014 describing what happened \u2014 is QM 7023 Statistics and Data Visualization. <strong>Predictive</strong> analytics \u2014 forecasting what will happen \u2014 is QM 7063 Data Mining and Predictive Analytics. <strong>Prescriptive</strong> analytics \u2014 recommending what to do \u2014 is QM 7003 Business Decision Models. Follow the analytics flow below to see the three steps in order."], "visual": "analyticsflow"}, {"h": "Three Kinds of Analytics, Three Tools", "body": ["The tools map just as neatly. You'll learn <strong>R</strong> in QM 7023, <strong>Python</strong> in QM 7063, and <strong>SQL</strong> in QM 7093 Enterprise Data Systems. Tableau is also part of the program's toolkit, along with other tools."]}, {"h": "Three Kinds of Analytics, Three Tools", "body": ["Notice how the pieces fit: the course that teaches you to describe data also teaches you R; the course that teaches you to predict also teaches you Python; the course that teaches you to manage enterprise data also teaches you SQL. Each tool arrives exactly when you need it."]}], "game": {"done": "Corey approves: describe, predict, prescribe \u2014 the Core Seven in one line.", "groups": [{"a": 0, "hint": "Statistics and Data Visualization.", "label": "Descriptive analytics is", "options": ["QM 7023", "QM 7063", "QM 7003"]}, {"a": 0, "hint": "Data Mining and Predictive Analytics.", "label": "Predictive analytics is", "options": ["QM 7063", "QM 7023", "QM 7003"]}, {"a": 0, "hint": "Business Decision Models.", "label": "Prescriptive analytics is", "options": ["QM 7003", "QM 7023", "QM 7063"]}], "intro": "Corey has three mappings to pin down \u2014 one for each kind of analytics. Build the map, piece by piece.", "sentence": "Descriptive analytics is QM 7023, predictive analytics is QM 7063 \u2014 and prescriptive analytics is QM 7003.", "title": "Dr. K Challenge: Corey's analytics map", "type": "build"}}], "quiz": [{"a": 2, "opts": ["5", "6", "7", "9"], "q": "How many required core courses are in the MSBA?", "why": "The core is 7 required courses at 3 hours each \u2014 21 credit hours."}, {"a": 2, "opts": ["QM 7023 Statistics and Data Visualization", "QM 7063 Data Mining and Predictive Analytics", "QM 7003 Business Decision Models", "QM 7093 Enterprise Data Systems"], "q": "Which course is the prescriptive analytics course?", "why": "Prescriptive analytics is QM 7003 Business Decision Models."}, {"a": 2, "opts": ["QM 7023", "QM 7063", "QM 7093", "QM 7103"], "q": "In which course do you learn SQL?", "why": "SQL is taught in QM 7093 Enterprise Data Systems."}], "host": "Dr. K", "intro": "<p>Welcome back! I'm Dr. K, and Corey Curriculum is here to introduce the heart of the degree: the Core Seven. Seven required courses, 21 credits, each with its own semester \u2014 and by the end you'll know which course teaches which kind of analytics, and which tool.</p>", "outro": "The Core Seven are yours now \u2014 seven courses, their semesters, and the analytics and tools each one teaches. Next, Fiona Focus helps you build your focus from the electives.", "blurb": "Corey Curriculum joins Dr. K to walk the seven required courses \u2014 when each one runs, how they map to descriptive, predictive and prescriptive analytics, and which tools each one teaches."}, {"n": 4, "title": "Build Your Focus", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Focus Builder Badge", "tags": ["9 elective credits", "Focus areas", "22 electives"], "lessons": [{"h": "Nine Credits, Three or Four Courses", "body": ["Beyond the 21 core credits, the MSBA asks for <strong>9 credit hours of electives</strong> \u2014 three or four courses, since most are 3 hours each. The Bulletin lists 22 suggested electives, and the orientation deck adds focus-area groupings on top of that list.", "There is <strong>no formal concentration or track</strong>. Instead, electives can be judiciously selected to create a focus area in marketing and consumer behavior, operations management, finance, accounting forensics, information systems, healthcare, energy, artificial intelligence, or advanced analytics.", "One elective you may already know has its own quest site: MBA 7033 Operations Management, part of the operations focus, has a practice site at https://mktopuz.github.io/scholarchecktu/operations-management/ \u2014 the same game-style practice as this quest, for the operations course itself."], "tip": "No track to declare \u2014 your electives are your focus. Pick the story you want your degree to tell.", "pages": [{"h": "Nine Credits, Three or Four Courses", "body": ["Beyond the 21 core credits, the MSBA asks for <strong>9 credit hours of electives</strong> \u2014 three or four courses, since most are 3 hours each. The Bulletin lists 22 suggested electives, and the orientation deck adds focus-area groupings on top of that list."]}, {"h": "Nine Credits, Three or Four Courses", "body": ["There is <strong>no formal concentration or track</strong>. Instead, electives can be judiciously selected to create a focus area in marketing and consumer behavior, operations management, finance, accounting forensics, information systems, healthcare, energy, artificial intelligence, or advanced analytics."]}, {"h": "Nine Credits, Three or Four Courses", "body": ["One elective you may already know has its own quest site: MBA 7033 Operations Management, part of the operations focus, has a practice site at https://mktopuz.github.io/scholarchecktu/operations-management/ \u2014 the same game-style practice as this quest, for the operations course itself."]}]}, {"h": "Focus Areas to Explore", "body": ["The deck groups electives into focus areas, so you can shop by interest. Marketing and consumer behavior, accounting forensics, operations management, information systems, finance, healthcare and energy each have their own cluster of courses. Try the focus picker below to browse the groups.", "A few examples: the operations group includes MBA 7163 Supply Chain Management, MBA 7033 Operations Management and QM 7053 Computer Simulation; the finance group includes FIN 7213 Research Tools in Finance and FIN 7023 Investment Analysis and Management; the healthcare group includes courses such as CS 6643 Bioinformatics and DNP 9063 Epidemiology.", "New directions in the program include Advanced Machine Learning, offered in fall and spring, and Foundations of GenAI and LLMs, also known as AI for Business, offered in fall and spring. These sit in the artificial intelligence and advanced analytics focus areas."], "tip": "Start from the focus area, not the course code \u2014 pick the field first, then the courses inside it.", "visual": "focuspicker"}, {"h": "Going Outside the Business School", "body": ["Electives outside the business school are <strong>allowed with approval</strong>, as long as prerequisites are met. Many of the most interesting electives \u2014 in computer science, mathematics, psychology, biology or health \u2014 live outside the Collins College of Business.", "Some electives may require extra prerequisites or instructor permission, especially outside the business school, so check before you count on a course. Your personalized plan of study, built with the Program Director, is where these choices get confirmed.", "A practical rule: confirm approval before you register, not after. An elective that needs permission will not wait for you \u2014 ask early, and keep a backup course in mind in case a prerequisite or a permission stands in the way."], "tip": "Outside the business school is fine \u2014 with approval and prerequisites met. Ask before you register.", "pages": [{"h": "Going Outside the Business School", "body": ["Electives outside the business school are <strong>allowed with approval</strong>, as long as prerequisites are met. Many of the most interesting electives \u2014 in computer science, mathematics, psychology, biology or health \u2014 live outside the Collins College of Business."]}, {"h": "Going Outside the Business School", "body": ["Some electives may require extra prerequisites or instructor permission, especially outside the business school, so check before you count on a course. Your personalized plan of study, built with the Program Director, is where these choices get confirmed."]}, {"h": "Going Outside the Business School", "body": ["A practical rule: confirm approval before you register, not after. An elective that needs permission will not wait for you \u2014 ask early, and keep a backup course in mind in case a prerequisite or a permission stands in the way."]}], "game": {"done": "Fiona approves: nine credits, twenty-two options, one focus that is yours.", "groups": [{"a": 0, "hint": "Three or four courses.", "label": "Electives total", "options": ["9 credit hours", "21 credit hours", "3 credit hours"]}, {"a": 0, "hint": "The Bulletin's suggested list.", "label": "Suggested electives listed in the Bulletin number", "options": ["22", "7", "30"]}, {"a": 0, "hint": "Ask before you register.", "label": "Outside the business school, electives need", "options": ["Approval, with prerequisites met", "Nothing at all", "A new application"]}], "intro": "Fiona has three facts about electives to pin down. Build the focus, piece by piece.", "sentence": "Electives total 9 credit hours, the Bulletin lists 22 suggested electives \u2014 and outside the business school, electives need approval, with prerequisites met.", "title": "Dr. K Challenge: Fiona's focus check", "type": "build"}}], "quiz": [{"a": 2, "opts": ["3", "6", "9", "12"], "q": "How many elective credit hours does the MSBA require?", "why": "The MSBA requires 9 credit hours of electives \u2014 three or four courses."}, {"a": 1, "opts": ["Yes, five tracks", "No formal concentration or track", "Yes, one track", "Only for part-time students"], "q": "Does the MSBA have a formal concentration or track?", "why": "There is no formal concentration or track; electives are selected to create a focus area."}, {"a": 1, "opts": ["Nothing extra", "Approval, with prerequisites met", "A second degree", "A GRE score"], "q": "What is needed to take an elective outside the business school?", "why": "Outside the business school, electives need approval, with prerequisites met."}], "host": "Dr. K", "intro": "<p>Welcome back! I'm Dr. K, and Fiona Focus is here to help you choose your electives. Nine credits, twenty-two suggested courses, and no formal track to lock you in \u2014 you build your own focus. Let's see how the pieces fit.</p>", "outro": "Your focus is taking shape \u2014 9 elective credits, focus areas to choose from, and the rules for going further afield. Next, Tina Timeline lays out the three paths to graduation.", "blurb": "Fiona Focus joins Dr. K to build your focus area from the electives \u2014 9 credits, 22 suggested courses, and the rules for going outside the business school."}, {"n": 5, "title": "Your Timeline", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Timeline Badge", "tags": ["Fall Start", "1-Year Intensive", "Spring Start"], "lessons": [{"h": "Fall Start: 16 Months", "body": ["The standard path for fall entrants takes <strong>16 months</strong> across four semesters. Fall 1 (9 credits): QM 7023, QM 7073 and QM 7103. Spring (9 credits): QM 7063, QM 7093, and QM 7503 or an elective.", "Summer (3 credits): QM 7083, the practicum. Fall 2 (9 credits): QM 7003, QM 7413 or an elective, and QM 7363 or an elective. Add it up: 9 + 9 + 3 + 9 = 30 credits.", "This is the sequence the program describes as full-time for fall entrants, and it keeps the practicum in the summer between your two fall semesters \u2014 right when you have the 9 QM credits it requires under your belt."], "tip": "Fall Start adds up: 9 + 9 + 3 + 9 = 30. Every sequence in this episode lands on 30.", "pages": [{"h": "Fall Start: 16 Months", "body": ["The standard path for fall entrants takes <strong>16 months</strong> across four semesters. Fall 1 (9 credits): QM 7023, QM 7073 and QM 7103. Spring (9 credits): QM 7063, QM 7093, and QM 7503 or an elective."]}, {"h": "Fall Start: 16 Months", "body": ["Summer (3 credits): QM 7083, the practicum. Fall 2 (9 credits): QM 7003, QM 7413 or an elective, and QM 7363 or an elective. Add it up: 9 + 9 + 3 + 9 = 30 credits."]}, {"h": "Fall Start: 16 Months", "body": ["This is the sequence the program describes as full-time for fall entrants, and it keeps the practicum in the summer between your two fall semesters \u2014 right when you have the 9 QM credits it requires under your belt."]}]}, {"h": "The 1-Year Intensive and Spring Start", "body": ["In a hurry? The <strong>1-Year Intensive</strong> fall start packs the degree into three semesters: Fall (12 credits) QM 7023, QM 7103, QM 7003 and QM 7413 or an elective; Spring (15 credits) QM 7063, QM 7093, QM 7073, QM 7503 or an elective, and another elective; Summer (3 credits) QM 7083. That's 12 + 15 + 3 = 30 credits. It takes planning and coordination with the MSBA Program Director, so talk to the director before choosing it. Follow the timeline below to compare all three sequences side by side.", "Starting in spring? The <strong>Spring Start</strong> runs Spring 1 (9 credits): QM 7023, QM 7073 and QM 7063; Summer (3 credits): QM 7083; Fall 1 (9\u201312 credits): QM 7003, QM 7103, QM 7413 or an elective, and QM 7363 or an elective; Spring 2 (6\u20139 credits): QM 7093, QM 7503 or an elective, and an elective \u2014 with electives filling the total to 30 credits.", "One special rule for spring admits: you must show <strong>proof of R and Python training</strong> before enrollment. Spring starters jump straight into QM 7063, the Python course, so the program wants that foundation confirmed up front.", "One scheduling note: QM 7413 is listed for Fall, but the program notes it may move to Spring \u2014 check the term schedule when you build your plan."], "tip": "Spring admits: proof of R and Python training comes before enrollment, not after.", "visual": "timeline"}, {"h": "Your Plan of Study \u2014 and the Limits", "body": ["Whichever sequence you choose, you build a <strong>personalized plan of study</strong> with the Program Director before your initial enrollment, and you are strongly advised to meet with the director before enrolling each semester. The plan is required \u2014 it is how your sequence becomes official.", "Two limits frame everything. All degree requirements must be completed within <strong>6 years</strong> of enrollment, and you must keep a minimum cumulative graduate GPA of 3.0. Unsatisfactory progress may lead to dismissal, so the plan \u2014 and the check-ins \u2014 matter.", "The 16-month and one-year paths are the fast lanes, but the 6-year limit is the outer wall: life happens, and the program gives you room. Keep your plan current, meet your director each semester, and the timeline takes care of itself."], "tip": "Plan with the director before you enroll, check in before every semester, and keep the 6-year limit in view.", "pages": [{"h": "Your Plan of Study \u2014 and the Limits", "body": ["Whichever sequence you choose, you build a <strong>personalized plan of study</strong> with the Program Director before your initial enrollment, and you are strongly advised to meet with the director before enrolling each semester. The plan is required \u2014 it is how your sequence becomes official."]}, {"h": "Your Plan of Study \u2014 and the Limits", "body": ["Two limits frame everything. All degree requirements must be completed within <strong>6 years</strong> of enrollment, and you must keep a minimum cumulative graduate GPA of 3.0. Unsatisfactory progress may lead to dismissal, so the plan \u2014 and the check-ins \u2014 matter."]}, {"h": "Your Plan of Study \u2014 and the Limits", "body": ["The 16-month and one-year paths are the fast lanes, but the 6-year limit is the outer wall: life happens, and the program gives you room. Keep your plan current, meet your director each semester, and the timeline takes care of itself."]}], "game": {"done": "Tina approves: every path adds to 30. Pick yours and plan it with the director.", "groups": [{"a": 0, "hint": "Four semesters, 30 credits.", "label": "Fall Start totals", "options": ["9 + 9 + 3 + 9 = 30", "9 + 9 + 9 = 27", "12 + 12 + 6 = 30"]}, {"a": 0, "hint": "Fall 12, Spring 15, Summer 3.", "label": "The 1-Year Intensive totals", "options": ["12 + 15 + 3 = 30", "9 + 9 + 3 + 9 = 30", "15 + 15 = 30"]}, {"a": 0, "hint": "Before enrollment.", "label": "Spring admits must show", "options": ["Proof of R and Python training", "A thesis topic", "A GRE score"]}], "intro": "Tina has three timeline facts to pin down. Build the plan, piece by piece.", "sentence": "Fall Start totals 9 + 9 + 3 + 9 = 30, the 1-Year Intensive totals 12 + 15 + 3 = 30 \u2014 and spring admits must show proof of R and Python training.", "title": "Dr. K Challenge: Tina's timeline check", "type": "build"}}], "quiz": [{"a": 1, "opts": ["6", "9", "12", "15"], "q": "How many credits is Fall 1 of the Fall Start sequence?", "why": "Fall 1 of the Fall Start is 9 credits: QM 7023, QM 7073 and QM 7103."}, {"a": 1, "opts": ["A GRE score", "Proof of R and Python training", "A thesis topic", "An internship offer"], "q": "What must spring admits show before enrollment?", "why": "Spring admits must show proof of R and Python training before enrollment."}, {"a": 2, "opts": ["2 years", "4 years", "6 years", "10 years"], "q": "Within how many years of enrollment must all degree requirements be completed?", "why": "All requirements must be completed within 6 years of enrollment."}], "host": "Dr. K", "intro": "<p>Welcome back! I'm Dr. K, and Tina Timeline is here with the maps. Three recommended sequences lead to the same 30 credits, and the right one depends on when you start and how fast you want to go. Let's walk them together.</p>", "outro": "Three paths, one destination: 30 credits, a practicum in the summer, and a plan built with your director. Next, Pia Practicum takes you inside QM 7083.", "blurb": "Tina Timeline joins Dr. K to lay out the three recommended sequences \u2014 Fall Start, the 1-Year Intensive, and Spring Start \u2014 and the plan-of-study rules that keep you on track."}, {"n": 6, "title": "The Practicum", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Practicum Badge", "tags": ["QM 7083", "Internship", "No thesis"], "lessons": [{"h": "QM 7083 in the Summer", "body": ["The <strong>Business Analytics Practicum</strong>, QM 7083, is a required core course that runs in the <strong>summer</strong>. It is the hands-on heart of the MSBA: a real-world project with industry data that you can showcase to employers.", "There is <strong>no thesis</strong> in the MSBA \u2014 the practicum is the degree's culminating applied experience instead. In every recommended sequence, it sits in the summer, after your first two semesters of core courses.", "The practicum is also where the program's third learning outcome gets its workout: communicating analytics results to audiences with different analytic backgrounds. A strong practicum story is something you can carry straight into a job interview."], "tip": "No thesis \u2014 the practicum is the finish line for your applied work. Summer, real data, real story.", "pages": [{"h": "QM 7083 in the Summer", "body": ["The <strong>Business Analytics Practicum</strong>, QM 7083, is a required core course that runs in the <strong>summer</strong>. It is the hands-on heart of the MSBA: a real-world project with industry data that you can showcase to employers."]}, {"h": "QM 7083 in the Summer", "body": ["There is <strong>no thesis</strong> in the MSBA \u2014 the practicum is the degree's culminating applied experience instead. In every recommended sequence, it sits in the summer, after your first two semesters of core courses."]}, {"h": "QM 7083 in the Summer", "body": ["The practicum is also where the program's third learning outcome gets its workout: communicating analytics results to audiences with different analytic backgrounds. A strong practicum story is something you can carry straight into a job interview."]}]}, {"h": "Three Ways to Do It", "body": ["You can complete the practicum in three ways. First, an <strong>internship</strong>, in the U.S. or international, related to your major. Second, an <strong>immersive analytics project</strong> with real business data. Third, <strong>faculty collaboration</strong> on research, with a publication opportunity. Explore the three paths in the practicum guide below.", "The internship route puts you inside a company; the immersive project keeps you on a real business problem with real data; the faculty route pairs you with a professor's research \u2014 for example in mental-health diagnostics using AI, human-trafficking analytics or financial-fraud analytics.", "Whichever route you choose, the shape is the same: real data, a real question, and results you can explain. Talk with the Program Director early about which route fits your goals \u2014 summer arrives faster than you think."], "tip": "Internship, immersive project, or faculty research \u2014 three doors into the same practicum.", "visual": "practicum"}, {"h": "The One Prerequisite", "body": ["The practicum has a single prerequisite: completion of <strong>9 credit hours of graduate-level QM courses</strong>. That is three QM courses \u2014 exactly what the Fall Start and Spring Start sequences give you before the summer practicum.", "This is why the sequences are built the way they are. Fall starters take QM 7023, QM 7073 and QM 7103 in their first fall \u2014 three QM courses, 9 credits \u2014 and walk into the summer practicum ready. Spring starters take QM 7023, QM 7073 and QM 7063 first, and the same arithmetic holds.", "So the prerequisite is not a hurdle to clear separately; it is built into the plan. Follow your sequence, and by summer you will have the 9 QM credits the practicum asks for."], "tip": "Nine QM credits open the practicum door \u2014 three courses, already in your first-semester plan.", "pages": [{"h": "The One Prerequisite", "body": ["The practicum has a single prerequisite: completion of <strong>9 credit hours of graduate-level QM courses</strong>. That is three QM courses \u2014 exactly what the Fall Start and Spring Start sequences give you before the summer practicum."]}, {"h": "The One Prerequisite", "body": ["This is why the sequences are built the way they are. Fall starters take QM 7023, QM 7073 and QM 7103 in their first fall \u2014 three QM courses, 9 credits \u2014 and walk into the summer practicum ready. Spring starters take QM 7023, QM 7073 and QM 7063 first, and the same arithmetic holds."]}, {"h": "The One Prerequisite", "body": ["So the prerequisite is not a hurdle to clear separately; it is built into the plan. Follow your sequence, and by summer you will have the 9 QM credits the practicum asks for."]}], "game": {"done": "Pia approves: summer, 9 QM credits, and real data. The practicum is yours to shape.", "groups": [{"a": 0, "hint": "The summer core course.", "label": "The practicum is", "options": ["QM 7083, in the summer", "QM 7003, in the fall", "QM 7023, in the spring"]}, {"a": 0, "hint": "Three QM courses.", "label": "Its prerequisite is", "options": ["9 credit hours of graduate-level QM courses", "A thesis proposal", "A GRE score"]}, {"a": 0, "hint": "U.S. or international.", "label": "One route is", "options": ["An internship related to your major", "A thesis", "A language course"]}], "intro": "Pia has three practicum facts to pin down. Build the placement, piece by piece.", "sentence": "The practicum is QM 7083, in the summer, its prerequisite is 9 credit hours of graduate-level QM courses \u2014 and one route is an internship related to your major.", "title": "Dr. K Challenge: Pia's practicum check", "type": "build"}}], "quiz": [{"a": 2, "opts": ["Fall", "Spring", "Summer", "Winter"], "q": "In which semester does the practicum QM 7083 run?", "why": "QM 7083 Business Analytics Practicum runs in the summer."}, {"a": 2, "opts": ["3", "6", "9", "12"], "q": "How many graduate-level QM credit hours must you complete before the practicum?", "why": "The prerequisite is completion of 9 credit hours of graduate-level QM courses."}, {"a": 1, "opts": ["A thesis", "An internship related to your major", "A GRE retake", "A summer language course"], "q": "Which of these is one of the three ways to complete the practicum?", "why": "The three routes are an internship related to your major, an immersive analytics project, or faculty research collaboration."}], "host": "Dr. K", "intro": "<p>Welcome back! I'm Dr. K, and Pia Practicum is here to show you the most hands-on course in the degree. QM 7083 is where everything you've learned meets real business data \u2014 and there are three ways to do it. Let's look inside.</p>", "outro": "You now know the practicum inside out: summer, three routes, real data, and the 9-credit prerequisite. Next, Harvey Helper shows you how to register \u2014 and where Harvey lives.", "blurb": "Pia Practicum joins Dr. K inside QM 7083 \u2014 the summer practicum with real business data, three ways to do it, and no thesis in sight."}, {"n": 7, "title": "Registering & Harvey", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Registered Badge", "tags": ["Self Service", "Approved tag", "Harvey"], "lessons": [{"h": "Self Service and Student Planning", "body": ["Registration lives in <strong>Self Service</strong>, reached from the University Student Hub: on the UTULSA site for current students, go to Quick Links, then Student Hub, then Self Service. Bookmark the Self Service page \u2014 you'll be back often.", "Inside Self Service, <strong>Student Planning</strong> is where you plan and register. Start from View Your Progress or Plan your Degree and Register for Classes. The Self-Service Portal also has a financial aid tab for scholarships and loans, and a Banking Information tab.", "The planning page has four tabs: <strong>Schedule, Timeline, Advising, and Petitions & Waivers</strong>. Your plan of study lives here, and this is where each semester's registration happens."], "tip": "Bookmark Self Service on day one \u2014 Quick Links, Student Hub, Self Service. You'll use it every semester.", "pages": [{"h": "Self Service and Student Planning", "body": ["Registration lives in <strong>Self Service</strong>, reached from the University Student Hub: on the UTULSA site for current students, go to Quick Links, then Student Hub, then Self Service. Bookmark the Self Service page \u2014 you'll be back often."]}, {"h": "Self Service and Student Planning", "body": ["Inside Self Service, <strong>Student Planning</strong> is where you plan and register. Start from View Your Progress or Plan your Degree and Register for Classes. The Self-Service Portal also has a financial aid tab for scholarships and loans, and a Banking Information tab."]}, {"h": "Self Service and Student Planning", "body": ["The planning page has four tabs: <strong>Schedule, Timeline, Advising, and Petitions & Waivers</strong>. Your plan of study lives here, and this is where each semester's registration happens."]}]}, {"h": "Adding a Course, Step by Step", "body": ["To add a course, search for it \u2014 searching <strong>by course code</strong> is easiest, for example Foundations of Analytics \u2014 then View Available Sections, and Add a section to your Schedule. Try the registration walkthrough below to rehearse the clicks.", "Back in Schedule, check that the course is in the proper semester, then click <strong>Register</strong>. Once registered, the course says Registered \u2014 that word is your confirmation.", "If you cannot register, check the <strong>Approved tag</strong>: for electives, check whether instructor permission is needed. If there is no Approved tag, go to the Advising tab and request a review. Your advisor's review is what clears the way."], "tip": "Search by course code, check the semester, click Register \u2014 and look for the word Registered as your confirmation.", "visual": "register"}, {"h": "Trainings First, Then Harvey", "body": ["Before registering, two trainings are required: <strong>Title IX</strong> (training and quiz) and <strong>Plagiarism</strong> (training and quiz). You'll find them in Harvey, under the Organizations tab, in Graduate Student Orientation \u2014 complete the trainings and the surveys there.", "<strong>Harvey</strong> is your course home: log in, and the Activity tab shows recent updates and upcoming assignments, while the Courses tab holds slides, content and assignment uploads. Read the syllabus first \u2014 it is the first thing to open in every course.", "Put it together: trainings in Harvey Organizations, plan in Student Planning, register in Self Service, and the syllabus first in Harvey Courses. That loop carries you through every semester."], "tip": "Title IX and plagiarism trainings come before registering \u2014 find them in Harvey, Organizations, Graduate Student Orientation.", "pages": [{"h": "Trainings First, Then Harvey", "body": ["Before registering, two trainings are required: <strong>Title IX</strong> (training and quiz) and <strong>Plagiarism</strong> (training and quiz). You'll find them in Harvey, under the Organizations tab, in Graduate Student Orientation \u2014 complete the trainings and the surveys there."]}, {"h": "Trainings First, Then Harvey", "body": ["<strong>Harvey</strong> is your course home: log in, and the Activity tab shows recent updates and upcoming assignments, while the Courses tab holds slides, content and assignment uploads. Read the syllabus first \u2014 it is the first thing to open in every course."]}, {"h": "Trainings First, Then Harvey", "body": ["Put it together: trainings in Harvey Organizations, plan in Student Planning, register in Self Service, and the syllabus first in Harvey Courses. That loop carries you through every semester."]}], "game": {"done": "Harvey approves: plan, register, confirm it says Registered. You're in.", "groups": [{"a": 0, "hint": "Quick Links \u2192 Student Hub \u2192 Self Service.", "label": "Registration lives in", "options": ["Self Service on the Student Hub", "Harvey Courses tab", "Email"]}, {"a": 0, "hint": "The easiest search.", "label": "Search for a course by", "options": ["Course code", "Professor name", "Classroom"]}, {"a": 0, "hint": "Your advisor's review clears the way.", "label": "If there is no Approved tag, go to", "options": ["The Advising tab to request a review", "The library", "The parking office"]}], "intro": "Harvey has three registration facts to pin down. Build the route, piece by piece.", "sentence": "Registration lives in Self Service on the Student Hub, search for a course by course code \u2014 and if there is no Approved tag, go to the Advising tab to request a review.", "title": "Dr. K Challenge: Harvey's registration check", "type": "build"}}], "quiz": [{"a": 1, "opts": ["Harvey Courses tab", "Self Service on the Student Hub", "The library", "Email"], "q": "Where does registration happen?", "why": "Registration happens in Self Service on the Student Hub."}, {"a": 1, "opts": ["By professor name", "By course code", "By classroom", "By textbook"], "q": "What is the easiest way to search for a course to add?", "why": "Searching by course code is easiest, for example Foundations of Analytics."}, {"a": 0, "opts": ["Title IX and Plagiarism", "First Aid and CPR", "Driving and Parking", "Library and Writing"], "q": "Which two trainings are required before registering?", "why": "The required trainings before registering are Title IX (training + quiz) and Plagiarism (training + quiz)."}], "host": "Dr. K", "intro": "<p>Welcome back! I'm Dr. K, and Harvey Helper is here to get you registered. Self Service, Student Planning, the Approved tag, two trainings, and Harvey \u2014 it sounds like a lot, but it's a short walk once you know the route.</p>", "outro": "You can register now \u2014 Self Service, Student Planning, the Approved tag, the two trainings, and Harvey. Last stop: arriving on campus and thriving once you're here.", "blurb": "Harvey Helper joins Dr. K to walk through registration \u2014 Self Service and Student Planning, the Approved tag, the two required trainings, and Harvey itself."}, {"n": 8, "title": "Arriving & Thriving", "chapter": "Orientation \u00b7 Bulletin & Deck", "badge": "Arrived & Thriving Badge", "tags": ["Arrival", "Campus tips", "Contacts"], "lessons": [{"h": "Arriving: Documents and First Steps", "body": ["Before you travel, check the essentials: a passport valid for 6 or more months, your F-1 visa, your signed I-20 and your admission letter. Carry all four in your <strong>hand luggage</strong> \u2014 never in checked bags \u2014 along with your U.S. address and TU student ID if you have them.", "At the Tulsa airport, show your passport, visa, signed I-20 and admission letter, know your U.S. address, and answer the officer's questions confidently. Then collect your luggage, go through customs, and get to campus by taxi, Uber, Lyft or a shuttle you planned ahead \u2014 public buses are limited, especially on Sundays. Check the packing guide below before you zip the suitcase.", "Pack light, with breathable summer clothes \u2014 Tulsa summers are hot. Bring $100\u2013200 in U.S. cash and notify your bank before you travel. And do not bring fruit, meat or sharp kitchen tools: U.S. Customs prohibits them."], "tip": "Hand luggage, not checked bags: passport, visa, signed I-20, admission letter. That rule alone saves arrivals.", "pages": [{"h": "Arriving: Documents and First Steps", "body": ["Before you travel, check the essentials: a passport valid for 6 or more months, your F-1 visa, your signed I-20 and your admission letter. Carry all four in your <strong>hand luggage</strong> \u2014 never in checked bags \u2014 along with your U.S. address and TU student ID if you have them."]}, {"h": "Arriving: Documents and First Steps", "body": ["At the Tulsa airport, show your passport, visa, signed I-20 and admission letter, know your U.S. address, and answer the officer's questions confidently. Then collect your luggage, go through customs, and get to campus by taxi, Uber, Lyft or a shuttle you planned ahead \u2014 public buses are limited, especially on Sundays. Check the packing guide below before you zip the suitcase."]}, {"h": "Arriving: Documents and First Steps", "body": ["Pack light, with breathable summer clothes \u2014 Tulsa summers are hot. Bring $100\u2013200 in U.S. cash and notify your bank before you travel. And do not bring fruit, meat or sharp kitchen tools: U.S. Customs prohibits them."]}]}, {"h": "Your First Days on Campus", "body": ["First on campus: check in at <strong>ISS \u2014 International Student Services \u2014 in Hardesty Hall</strong>, submit your health forms, get your student ID, check into housing and attend orientation. Bring your passport, visa, signed I-20, I-94, admission letter and vaccination or immunization records to ISS.", "Your ID card starts with <strong>Cane Photo</strong>: upload your photo before arrival. If it is approved 2 or more days before, on-campus students pick it up at housing check-in; commuter students pick it up at Campus Services on the 2nd floor of the Student Union, after the approval email.", "Housing for graduate students includes on-campus residence halls and apartment-style options, with utilities such as water, electricity and internet usually included; meal plans are often required in residence halls. Off campus, read the lease carefully and never transfer money online without confirming the landlord in person \u2014 that is a known scam pattern. All international students must enroll in TU student health insurance unless eligible to waive it with equivalent coverage, and the Hurricane Health Center handles minor issues, vaccinations and wellness."], "tip": "ISS first, Cane Photo before you fly, and never send rent money to a landlord you haven't met in person.", "visual": "packing"}, {"h": "Thriving: Campus Life and Contacts", "body": ["Once you're settled, enjoy campus. There is free coffee at <strong>Goldie's Grounds</strong>, at the bottom of Helm \u2014 when the machine is working \u2014 the library is there for deep work, and many events around campus come with free food. Tour the campus early: offices, classrooms, libraries, dining and recreation.", "Keep these contacts close \u2014 the full list is in the contacts card below: ISS in Hardesty Hall, the Hurricane Health Center, Parking & Card Services, Campus Security and the Graduate School Office. Campus Security is 24/7, and in an emergency call <strong>+1 918-631-5555</strong>; call 911 for police, fire or ambulance. Always carry your TU student ID: it opens buildings and covers dining and services.", "And if research calls you, faculty projects include mental-health diagnostics using AI, human-trafficking analytics and financial-fraud analytics. You've arrived \u2014 now thrive, and know who to call when you need help."], "tip": "Save Campus Security +1 918-631-5555 in your phone on arrival day \u2014 before you need it, not after.", "pages": [{"h": "Thriving: Campus Life and Contacts", "body": ["Once you're settled, enjoy campus. There is free coffee at <strong>Goldie's Grounds</strong>, at the bottom of Helm \u2014 when the machine is working \u2014 the library is there for deep work, and many events around campus come with free food. Tour the campus early: offices, classrooms, libraries, dining and recreation."], "visual": "contacts"}, {"h": "Thriving: Campus Life and Contacts", "body": ["Keep these contacts close \u2014 the full list is in the contacts card below: ISS in Hardesty Hall, the Hurricane Health Center, Parking & Card Services, Campus Security and the Graduate School Office. Campus Security is 24/7, and in an emergency call <strong>+1 918-631-5555</strong>; call 911 for police, fire or ambulance. Always carry your TU student ID: it opens buildings and covers dining and services."]}, {"h": "Thriving: Campus Life and Contacts", "body": ["And if research calls you, faculty projects include mental-health diagnostics using AI, human-trafficking analytics and financial-fraud analytics. You've arrived \u2014 now thrive, and know who to call when you need help."]}], "game": {"done": "Ivy approves: documents in hand, ISS checked in, safety number saved. Welcome to Tulsa.", "groups": [{"a": 0, "hint": "Four documents, never checked.", "label": "Carry in hand luggage", "options": ["Passport, visa, signed I-20, admission letter", "Fruit, meat and sharp kitchen tools", "Checked bags only"]}, {"a": 0, "hint": "International Student Services.", "label": "Check in first at", "options": ["ISS in Hardesty Hall", "The library", "Goldie's Grounds"]}, {"a": 0, "hint": "The 5555 number.", "label": "In an emergency call Campus Security at", "options": ["+1 918-631-5555", "+1 918-631-2329", "+1 918-631-2241"]}], "intro": "Ivy has three arrival facts to pin down. Build the arrival, piece by piece.", "sentence": "Passport, visa, signed I-20, admission letter go in hand luggage; check in first at ISS in Hardesty Hall \u2014 and in an emergency call Campus Security at +1 918-631-5555.", "title": "Dr. K Challenge: Ivy's arrival check", "type": "build"}}], "quiz": [{"a": 0, "opts": ["Passport, visa, signed I-20, admission letter", "Textbooks and a laptop only", "A lease and a bank statement", "Your thesis draft"], "q": "Which documents must you carry in your hand luggage?", "why": "Carry your passport, visa, signed I-20 and admission letter in your hand luggage."}, {"a": 1, "opts": ["The library", "ISS in Hardesty Hall", "Goldie's Grounds", "The parking office"], "q": "Where do international students check in first on campus?", "why": "Check in at ISS (International Student Services) in Hardesty Hall."}, {"a": 2, "opts": ["+1 918-631-2329", "+1 918-631-2241", "+1 918-631-5555", "+1 918-631-3550"], "q": "What is the Campus Security emergency number?", "why": "Campus Security's emergency number is +1 918-631-5555."}], "host": "Dr. K", "intro": "<p>Welcome to the final episode! I'm Dr. K, and Ivy International is here to get you here \u2014 and settled. Documents in your hand luggage, check-in at ISS, your student ID, housing, insurance and safety: everything you need for a smooth arrival.</p>", "outro": "That's the whole orientation quest \u2014 from your first 30 credits to your first days on campus. You've met the crew, mapped the core, planned your timeline and learned your way around. Welcome to the MSBA \u2014 Dr. K and the whole crew are rooting for you.", "blurb": "Ivy International joins Dr. K for the arrival guide \u2014 hand-luggage documents, ISS check-in, your Cane Photo ID, housing, health insurance, campus safety and the contacts to keep."}];
+        var BOSSES = {
+        after4: { name: "Midterm Boss Battle", covers: "Episodes 1–4", text: "Boss battle #1 guards the trail at the halfway point. Captain Cane is on guard duty. The Midterm is a practice boss battle covering the welcome, getting in, the core seven, and building your focus — Episodes 1–4 of this orientation. Nothing here is graded; it is a checkpoint for you, not a score for anyone else.", pts: "PRACTICE" },
+        after8: { name: "Final Boss Battle", covers: "Episodes 5–8", text: "The final boss. Ivy International is on guard duty. The Final is a practice boss battle covering your timeline, the practicum, registering, and arriving — Episodes 5–8 of this orientation. Clear it and the quest is yours.", pts: "PRACTICE" }
+      };
+        var LEVELS = [
+        { xp: 0, name: "New Arrival" },
+        { xp: 150, name: "Applicant" },
+        { xp: 350, name: "Core Cadet" },
+        { xp: 600, name: "Focus Builder" },
+        { xp: 800, name: "Practicum Pro" },
+        { xp: 900, name: "MSBA Orientation Master" }
+      ];
+        var XP_LESSON = 10, XP_QUESTION = 20, XP_BONUS = 30;
+
+      /* ============================================================
+         STATE (session only)
+         ============================================================ */
+      var state = { xp: 0, cleared: {}, stars: {}, awarded: {}, current: -1, step: 0, score: 0, answered: false, page: 0, gamesDone: {} };
+
+      function $(id){ return document.getElementById(id); }
+      function epMaxXP(ep){ return ep.lessons.length * XP_LESSON + ep.quiz.length * XP_QUESTION + XP_BONUS; }
+      function isUnlocked(i){ return i === 0 || !!state.cleared[i - 1]; }
+      function levelFor(xp){
+        var cur = LEVELS[0], next = null;
+        for (var i = 0; i < LEVELS.length; i++){
+          if (xp >= LEVELS[i].xp){ cur = LEVELS[i]; next = LEVELS[i + 1] || null; }
+        }
+        return { cur: cur, next: next, idx: LEVELS.indexOf(cur) };
+      }
+
+      function updateHUD(){
+        var lv = levelFor(state.xp);
+        $("hud-level").textContent = "Level " + (lv.idx + 1) + " · " + lv.cur.name;
+        var pct = 100;
+        if (lv.next){ pct = Math.round(100 * (state.xp - lv.cur.xp) / (lv.next.xp - lv.cur.xp)); }
+        $("hud-levelbar").style.width = pct + "%";
+        $("hud-xp").textContent = state.xp + " XP";
+        var clearedCount = Object.keys(state.cleared).length;
+        $("hud-cleared").textContent = clearedCount + " / 8 cleared";
+        var firstOpen = EPISODES.findIndex(function(_, i){ return !state.cleared[i]; });
+        $("btn-start-label").textContent = firstOpen === -1 ? "Replay any episode" :
+          (clearedCount === 0 ? "Start Episode 1" : "Continue: Episode " + (firstOpen + 1));
+      }
+
+      /* ============================================================
+         EPISODE MAP
+         ============================================================ */
+      function starString(n){
+        var s = "";
+        for (var i = 0; i < 3; i++){ s += '<span class="' + (i < n ? "on" : "") + '">★</span>'; }
+        return s;
+      }
+      function bossHTML(key){
+        var b = BOSSES[key];
+        return '<div class="boss" role="note">' +
+          '<div class="bic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0z"/><path d="M7 6H4a2 2 0 002 4h1M17 6h3a2 2 0 01-2 4h-1"/></svg></div>' +
+          '<div><div class="chap">Boss Battle · ' + b.covers + '</div><h3>' + b.name + '</h3><p>' + b.text + '</p></div>' +
+          '<div class="pts">' + b.pts + '<small>PRACTICE ONLY</small></div></div>';
+      }
+      function renderTrail(){
+        var html = "";
+        EPISODES.forEach(function(ep, i){
+          var unlocked = isUnlocked(i), cleared = !!state.cleared[i];
+          var status = cleared ? '<span class="status-pill done">Cleared</span>'
+            : unlocked ? '<span class="status-pill now">Now playing</span>'
+            : '<span class="status-pill lock">Locked</span>';
+          html += '<article class="ep ' + (cleared ? "cleared" : unlocked ? "" : "locked") + '">' +
+            '<div class="ep-medal" aria-hidden="true"><span><small>EP</small><span class="n">' + ep.n + '</span></span></div>' +
+            '<div class="ep-body"><div class="chap">' + ep.chapter + ' · ' + status.replace(/<[^>]+>/g, "") + '</div>' +
+            '<h3>' + ep.title + '</h3><p>' + ep.blurb + '</p>' +
+            '<div class="ep-tags">' + ep.tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("") + '</div></div>' +
+            '<div class="ep-side">' + status +
+            '<span class="stars" aria-label="' + (state.stars[i] || 0) + ' of 3 stars earned">' + starString(state.stars[i] || 0) + '</span>' +
+            '<span class="ep-badge">Badge: ' + ep.badge + '</span>' +
+            '<span class="ep-xp">+' + epMaxXP(ep) + ' XP</span>' +
+            (unlocked
+              ? '<button class="btn-play" type="button" data-play="' + i + '">' + (cleared ? "Replay" : "Play") +
+                ' <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>'
+              : '<button class="btn-play" type="button" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Locked</button>') +
+            '</div></article>';
+          if (i === 3) html += bossHTML("after4");
+          if (i === 7) html += bossHTML("after8");
+        });
+        $("trail").innerHTML = html;
+        var btns = document.querySelectorAll("[data-play]");
+        for (var j = 0; j < btns.length; j++){
+          btns[j].addEventListener("click", function(){ openEpisode(parseInt(this.getAttribute("data-play"), 10)); });
+        }
+      }
+
+      /* ============================================================
+         PLAYER
+         ============================================================ */
+      function openEpisode(i){
+        state.current = i; state.step = 0; state.score = 0; state.answered = false; state.page = 0;
+        var ep = EPISODES[i];
+        $("p-chap").textContent = "Episode " + ep.n + " · " + ep.chapter;
+        $("p-title").textContent = ep.title;
+        $("home").style.display = "none";
+        $("player").classList.add("open");
+        window.scrollTo({ top: 0 });
+        renderStep();
+        $("p-title").setAttribute("tabindex", "-1");
+        $("p-title").focus({ preventScroll: true });
+      }
+      function exitPlayer(){
+        $("player").classList.remove("open");
+        $("home").style.display = "";
+        state.current = -1;
+        renderTrail(); updateHUD();
+        window.scrollTo({ top: 0 });
+      }
+      function totalSteps(ep){ return ep.lessons.length + ep.quiz.length; }
+      function renderDots(){
+        var ep = EPISODES[state.current], html = "";
+        for (var i = 0; i < totalSteps(ep); i++){
+          html += '<span class="dot' + (i < state.step ? " done" : i === state.step ? " now" : "") + '"></span>';
+        }
+        $("p-dots").innerHTML = html;
+      }
+      function renderStep(){
+        var ep = EPISODES[state.current];
+        renderDots();
+        if (state.step < ep.lessons.length){ if (ep.lessons[state.step].pages) renderPagedLesson(ep, state.step); else renderLesson(ep, state.step); }
+        else if (state.step < totalSteps(ep)) renderQuiz(ep, state.step - ep.lessons.length);
+        else renderResults(ep);
+        initVisuals();
+      }
+      function awardXP(key, amount){
+        if (state.awarded[key]) return;
+        state.awarded[key] = true;
+        state.xp += amount;
+        updateHUD();
+      }
+      function renderLesson(ep, li){
+        var L = ep.lessons[li];
+        var last = li === ep.lessons.length - 1;
+        $("p-phase").textContent = "Phase 1 · Micro-lessons — " + (li + 1) + " of " + ep.lessons.length;
+        $("p-stage").innerHTML =
+          '<span class="lesson-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5z"/></svg> Micro-lesson ' + (li + 1) + '</span>' +
+          '<h3>' + L.h + '</h3>' +
+          L.body.map(function(p){ return "<p>" + p + "</p>"; }).join("") +
+          (L.visual ? renderVisual(L.visual) : "") +
+          '<div class="powerup"><strong>Power-up · Field tip</strong>' + L.tip + '</div>' +
+          '<div class="stage-actions">' +
+            (li > 0 ? '<button class="btn btn-ghost" id="btn-back" type="button">← Back</button>' : "") +
+            '<span class="spacer"></span><span class="xp-pop">' + (state.awarded["L" + state.current + "-" + li] ? "" : "+" + XP_LESSON + " XP") + '</span>' +
+            '<button class="btn btn-gold" id="btn-next" type="button">' + (last ? "Start the checkpoint challenge →" : "Got it — next lesson →") + '</button>' +
+          '</div>';
+        if (li > 0) $("btn-back").addEventListener("click", function(){ state.step--; renderStep(); });
+        $("btn-next").addEventListener("click", function(){
+          awardXP("L" + state.current + "-" + li, XP_LESSON);
+          state.step++; renderStep();
+        });
+      }
+      function renderQuiz(ep, qi){
+        var Q = ep.quiz[qi];
+        state.answered = false;
+        $("p-phase").textContent = "Phase 2 · Checkpoint challenge — question " + (qi + 1) + " of " + ep.quiz.length + " · Score so far: " + state.score;
+        var letters = ["A", "B", "C", "D"];
+        $("p-stage").innerHTML =
+          '<span class="quiz-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg> Checkpoint question ' + (qi + 1) + '</span>' +
+          '<h3>' + Q.q + '</h3>' +
+          '<div class="opts" role="group" aria-label="Answer choices">' +
+          Q.opts.map(function(o, oi){
+            return '<button class="opt" type="button" data-oi="' + oi + '"><span class="letter">' + letters[oi] + '</span><span>' + o + '</span></button>';
+          }).join("") + '</div>' +
+          '<div class="feedback" id="q-feedback"></div>' +
+          '<div class="stage-actions"><span class="spacer"></span>' +
+          '<button class="btn btn-gold" id="btn-qnext" type="button" style="display:none">' +
+          (qi === ep.quiz.length - 1 ? "See my results →" : "Next question →") + '</button></div>';
+        var opts = document.querySelectorAll(".opt");
+        for (var j = 0; j < opts.length; j++){
+          opts[j].addEventListener("click", function(){ answerQuestion(this, Q, ep); });
+        }
+        $("btn-qnext").addEventListener("click", function(){ state.step++; renderStep(); });
+      }
+      function answerQuestion(btn, Q, ep){
+        if (state.answered) return;
+        state.answered = true;
+        var picked = parseInt(btn.getAttribute("data-oi"), 10);
+        var correct = picked === Q.a;
+        var opts = document.querySelectorAll(".opt");
+        for (var j = 0; j < opts.length; j++){
+          opts[j].disabled = true;
+          var oi = parseInt(opts[j].getAttribute("data-oi"), 10);
+          if (oi === Q.a) opts[j].classList.add("correct");
+          else if (oi === picked) opts[j].classList.add("wrong");
+          else opts[j].classList.add("dim");
+        }
+        var fb = $("q-feedback");
+        fb.className = "feedback show " + (correct ? "good" : "bad");
+        if (correct){
+          state.score++;
+          var qi2 = state.step - ep.lessons.length;
+          var gained = !state.awarded["Q" + state.current + "-" + qi2];
+          awardXP("Q" + state.current + "-" + qi2, XP_QUESTION);
+          fb.innerHTML = "<strong>Correct!" + (gained ? " +" + XP_QUESTION + " XP" : "") + "</strong>" + Q.why;
+        } else {
+          fb.innerHTML = "<strong>Not quite — the correct answer is highlighted.</strong>" + Q.why;
+        }
+        $("p-phase").textContent = "Phase 2 · Checkpoint challenge · Score so far: " + state.score;
+        $("btn-qnext").style.display = "";
+        $("btn-qnext").focus();
+      }
+      function renderResults(ep){
+        var firstClear = !state.cleared[state.current];
+        var stars = state.score;
+        if (firstClear){
+          state.cleared[state.current] = true;
+          if (state.score === ep.quiz.length) awardXP("B" + state.current, XP_BONUS);
+        }
+        if (!state.stars[state.current] || stars > state.stars[state.current]) state.stars[state.current] = stars;
+        updateHUD();
+        $("p-phase").textContent = "Episode complete";
+        var verdict = state.score === ep.quiz.length ? "Flawless run. The checkpoint never stood a chance."
+          : state.score >= 1 ? "Checkpoint cleared. Review the explanations above any time by replaying the episode."
+          : "Checkpoint cleared — but this boss deserves a rematch. Replay to earn more stars.";
+        $("p-stage").innerHTML =
+          '<div class="results">' +
+          '<span class="quiz-kicker">Episode ' + ep.n + ' cleared</span>' +
+          '<div class="big-stars" aria-label="' + stars + ' of 3 stars">' + starString(stars) + '</div>' +
+          '<h3>' + verdict + '</h3>' +
+          '<div class="score-line">Checkpoint score: ' + state.score + ' / ' + ep.quiz.length + (state.score === ep.quiz.length ? ' · Perfect-run bonus +' + XP_BONUS + ' XP' : '') + '</div>' +
+          '<div><span class="badge-earned"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg> Badge earned: ' + ep.badge + '</span></div>' +
+          '<div class="score-line">Episode value: +' + epMaxXP(ep) + ' XP · Checkpoint: ' + state.score + ' / ' + ep.quiz.length + '</div>' +
+          badgeShelfHTML(ep) + certRowHTML() + shelfHTML(ep) + outroHTML(ep) +
+          '<div class="stage-actions" style="justify-content:center">' +
+            '<button class="btn btn-ghost" id="btn-replay" type="button">Replay episode</button>' +
+            '<button class="btn btn-ghost" id="btn-tomap" type="button">Back to map</button>' +
+            (state.current < EPISODES.length - 1 ? '<button class="btn btn-gold" id="btn-nextep" type="button">Next episode →</button>' : "") +
+          '</div></div>';
+        $("btn-replay").addEventListener("click", function(){ openEpisode(state.current); });
+        $("btn-tomap").addEventListener("click", exitPlayer);
+        var nx = $("btn-nextep");
+        if (nx) nx.addEventListener("click", function(){ openEpisode(state.current + 1); });
+        var cb = $("btn-cert");
+        if (cb) cb.addEventListener("click", function(){ openCert(ep); });
+        if (firstClear) confetti();
+      }
+      function confetti(){
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var box = $("confetti"), colors = ["#f2b33d", "#0d9488", "#cf3f3f", "#f4edd9", "#4f6df5"];
+        var html = "";
+        for (var i = 0; i < 60; i++){
+          var left = Math.random() * 100;
+          var delay = (Math.random() * 0.6).toFixed(2);
+          var dur = (1.6 + Math.random() * 1.6).toFixed(2);
+          var col = colors[i % colors.length];
+          html += '<i style="left:' + left + '%;background:' + col + ';animation-delay:' + delay + 's;animation-duration:' + dur + 's"></i>';
+        }
+        box.innerHTML = html;
+        setTimeout(function(){ box.innerHTML = ""; }, 4200);
+      }
+
+
+      /* ---------- Episode 1 fun pass: paged lessons, games, badges, certificate ---------- */
+      function lessonPages(ep, li){
+        var L = ep.lessons[li];
+        if (!L.pages) return 1;
+        return L.pages.length + (L.game ? 1 : 0);
+      }
+      var VIZHTML = {"credits": "\n<div class=\"viz-wrap\" data-viz=\"credits\" role=\"group\" aria-label=\"Credit builder: 30 credits for the MSBA\">\n  <div class=\"viz-title\">Try it: build your 30 credits</div>\n  <div class=\"viz-chart\" id=\"viz-credits-chart\">\n    <div class=\"viz-sub\">Core &mdash; required, 7 courses &times; 3 credits</div>\n    <div class=\"viz-chiprow\" id=\"viz-credits-core\">\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"core\" data-code=\"QM 7003\" data-cr=\"3\" aria-pressed=\"true\">QM 7003 &middot; Business Decision Models &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"core\" data-code=\"QM 7023\" data-cr=\"3\" aria-pressed=\"true\">QM 7023 &middot; Statistics and Data Visualization &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"core\" data-code=\"QM 7063\" data-cr=\"3\" aria-pressed=\"true\">QM 7063 &middot; Data Mining and Predictive Analytics &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"core\" data-code=\"QM 7073\" data-cr=\"3\" aria-pressed=\"true\">QM 7073 &middot; Foundations of Analytics &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"core\" data-code=\"QM 7083\" data-cr=\"3\" aria-pressed=\"true\">QM 7083 &middot; Business Analytics Practicum &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"core\" data-code=\"QM 7093\" data-cr=\"3\" aria-pressed=\"true\">QM 7093 &middot; Enterprise Data Systems &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"core\" data-code=\"QM 7103\" data-cr=\"3\" aria-pressed=\"true\">QM 7103 &middot; Analytics Programming &middot; 3 cr</button>\n    </div>\n    <div class=\"viz-sub\">Electives &mdash; tap to add to your plan</div>\n    <div class=\"viz-chiprow\" id=\"viz-credits-elec\">\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"QM 7363\" data-cr=\"3\" aria-pressed=\"false\">QM 7363 &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"QM 7413\" data-cr=\"3\" aria-pressed=\"false\">QM 7413 &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"QM 7503\" data-cr=\"3\" aria-pressed=\"false\">QM 7503 &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"MBA 7033\" data-cr=\"3\" aria-pressed=\"false\">MBA 7033 &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"FIN 7023\" data-cr=\"3\" aria-pressed=\"false\">FIN 7023 &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"MBA 7163\" data-cr=\"3\" aria-pressed=\"false\">MBA 7163 &middot; 3 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"QM 7111\" data-cr=\"1\" aria-pressed=\"false\">QM 7111 &middot; 1 cr</button>\n      <button class=\"viz-chip\" type=\"button\" data-kind=\"elec\" data-code=\"QM 7402\" data-cr=\"2\" aria-pressed=\"false\">QM 7402 &middot; 2 cr</button>\n    </div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-credits-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">The 7 core courses are required: 7 &times; 3 = 21 credits. You add 9 elective credits on top to reach 30. Takeaway: 3&ndash;4 elective courses make 9 credits, because some electives are 1&ndash;2 credits instead of 3.</p>\n</div>", "checklist": "\n<div class=\"viz-wrap\" data-viz=\"checklist\" role=\"group\" aria-label=\"Admission checklist\">\n  <div class=\"viz-title\">Try it: check off what you have ready</div>\n  <div class=\"viz-chart\" id=\"viz-checklist-chart\">\n    <button class=\"viz-check\" type=\"button\" data-item=\"0\" aria-pressed=\"false\">Bachelor&rsquo;s degree in a complementary field (business, engineering, science)</button>\n    <button class=\"viz-check\" type=\"button\" data-item=\"1\" aria-pressed=\"false\">Overall GPA 3.0 or higher</button>\n    <button class=\"viz-check\" type=\"button\" data-item=\"2\" aria-pressed=\"false\">Basic statistics course completed</button>\n    <button class=\"viz-check\" type=\"button\" data-item=\"3\" aria-pressed=\"false\">Application submitted &mdash; holistic committee review</button>\n    <button class=\"viz-check\" type=\"button\" data-item=\"4\" aria-pressed=\"false\">Interview, if requested</button>\n    <button class=\"viz-btn viz-gre\" type=\"button\" id=\"viz-checklist-gre\" aria-pressed=\"false\">GRE / GMAT: Optional &mdash; tap to see what that means</button>\n    <div class=\"viz-note\" id=\"viz-checklist-gre-note\" hidden>GRE/GMAT optional &mdash; scores can strengthen a scholarship case, but are not required.</div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-checklist-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">Admission is a holistic committee review of your achievement, motivation, work experience and qualifications &mdash; not a single test score. Takeaway: the degree, the 3.0 GPA and the statistics course are the must-haves; the interview only happens if the committee asks for one.</p>\n</div>", "semestermap": "\n<div class=\"viz-wrap\" data-viz=\"semestermap\" role=\"group\" aria-label=\"Which core courses run each semester\">\n  <div class=\"viz-title\">Try it: pick a semester, see the core courses that run then</div>\n  <div class=\"viz-chart\" id=\"viz-semestermap-chart\">\n    <div class=\"viz-btnrow\">\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-semestermap-fall\" aria-pressed=\"true\">Fall</button>\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-semestermap-spring\" aria-pressed=\"false\">Spring</button>\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-semestermap-summer\" aria-pressed=\"false\">Summer</button>\n    </div>\n    <div class=\"viz-list\" id=\"viz-semestermap-list\"></div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-semestermap-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">Most core courses run once a year, in one semester only &mdash; QM 7023 and QM 7073 are the exceptions, running in both Fall and Spring. Takeaway: your plan of study follows the semester each course runs in, so check the map before you pick a start term.</p>\n</div>", "analyticsflow": "\n<div class=\"viz-wrap\" data-viz=\"analyticsflow\" role=\"group\" aria-label=\"Descriptive, predictive and prescriptive analytics\">\n  <div class=\"viz-title\">Try it: tap each step of the analytics flow</div>\n  <div class=\"viz-chart\" id=\"viz-analyticsflow-chart\">\n    <div class=\"viz-flow\">\n      <button class=\"viz-step\" type=\"button\" id=\"viz-analyticsflow-desc\" aria-pressed=\"false\"><strong>1 &middot; Descriptive</strong><span>What happened?</span></button>\n      <div class=\"viz-arrow\" aria-hidden=\"true\">&darr;</div>\n      <button class=\"viz-step\" type=\"button\" id=\"viz-analyticsflow-pred\" aria-pressed=\"false\"><strong>2 &middot; Predictive</strong><span>What will happen?</span></button>\n      <div class=\"viz-arrow\" aria-hidden=\"true\">&darr;</div>\n      <button class=\"viz-step\" type=\"button\" id=\"viz-analyticsflow-presc\" aria-pressed=\"false\"><strong>3 &middot; Prescriptive</strong><span>What should we do?</span></button>\n      <div class=\"viz-arrow\" aria-hidden=\"true\">&darr;</div>\n      <button class=\"viz-step viz-step-sql\" type=\"button\" id=\"viz-analyticsflow-sql\" aria-pressed=\"false\"><strong>SQL</strong><span>Where does the data live?</span></button>\n    </div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-analyticsflow-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">The three analytics types build on each other: describe the past, predict the future, then prescribe the decision. Takeaway: each step has its own course and its own tool &mdash; and SQL, in QM 7093, is what gets the data out of the enterprise systems in the first place.</p>\n</div>", "focuspicker": "\n<div class=\"viz-wrap\" data-viz=\"focuspicker\" role=\"group\" aria-label=\"Pick a focus area and its electives\">\n  <div class=\"viz-title\">Try it: pick a focus area, then add its electives to your plan</div>\n  <div class=\"viz-chart\" id=\"viz-focuspicker-chart\">\n    <div class=\"viz-sub\">Focus area</div>\n    <div class=\"viz-chiprow\" id=\"viz-focuspicker-areas\"></div>\n    <div class=\"viz-sub\">Electives in this area &mdash; tap to add (3 credits each)</div>\n    <div class=\"viz-chiprow\" id=\"viz-focuspicker-electives\"></div>\n    <div class=\"viz-sub\">Your plan</div>\n    <div class=\"viz-list\" id=\"viz-focuspicker-plan\"></div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-focuspicker-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">There is no formal concentration or track &mdash; you build a focus area by choosing your 9 elective credits judiciously. Takeaway: electives outside the business school need approval and prerequisites, so check before you count on one.</p>\n</div>", "timeline": "\n<div class=\"viz-wrap\" data-viz=\"timeline\" role=\"group\" aria-label=\"Term-by-term timeline to 30 credits\">\n  <div class=\"viz-title\">Try it: choose a start term and a pace</div>\n  <div class=\"viz-chart\" id=\"viz-timeline-chart\">\n    <div class=\"viz-btnrow\">\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-timeline-fall\" aria-pressed=\"true\">Start: Fall</button>\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-timeline-spring\" aria-pressed=\"false\">Start: Spring</button>\n    </div>\n    <div class=\"viz-btnrow\">\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-timeline-16mo\" aria-pressed=\"true\">16-month pace</button>\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-timeline-1yr\" aria-pressed=\"false\">1-year intensive</button>\n    </div>\n    <div id=\"viz-timeline-terms\"></div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-timeline-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">Full-time students finish in 16 months; the 1-year intensive path takes planning with the Program Director. Takeaway: build a personalized plan of study with the Program Director before your first enrollment &mdash; and meet with the director before enrolling each semester.</p>\n</div>", "practicum": "\n<div class=\"viz-wrap\" data-viz=\"practicum\" role=\"group\" aria-label=\"Practicum paths and the credit prerequisite\">\n  <div class=\"viz-title\">Try it: pick a practicum path, then earn your way in</div>\n  <div class=\"viz-chart\" id=\"viz-practicum-chart\">\n    <div class=\"viz-sub\">Three ways to do the practicum (QM 7083)</div>\n    <div class=\"viz-flow\">\n      <button class=\"viz-step\" type=\"button\" id=\"viz-practicum-internship\" aria-pressed=\"false\"><strong>Internship</strong><span>In the U.S. or international, related to your major</span></button>\n      <button class=\"viz-step\" type=\"button\" id=\"viz-practicum-project\" aria-pressed=\"false\"><strong>Immersive project</strong><span>Real business data, real analytics problem</span></button>\n      <button class=\"viz-step\" type=\"button\" id=\"viz-practicum-research\" aria-pressed=\"false\"><strong>Faculty research</strong><span>Collaborate with faculty &mdash; research and publication opportunity</span></button>\n    </div>\n    <div class=\"viz-sub\">Prerequisite: 9 credit hours of graduate-level QM courses</div>\n    <div class=\"viz-btnrow\">\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-practicum-add\">Add a 3-credit QM course</button>\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-practicum-reset\">Start over</button>\n    </div>\n    <div class=\"viz-readout\" id=\"viz-practicum-credits\" aria-live=\"polite\"></div>\n    <div class=\"viz-note\" id=\"viz-practicum-thesis\" hidden>No thesis &mdash; the practicum is the capstone. QM 7083 Business Analytics Practicum is itself a core course.</div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-practicum-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">The practicum is real work with real data &mdash; an internship, an immersive project, or faculty research. Takeaway: you need 9 graduate QM credits first, and there is no thesis to write instead.</p>\n</div>", "register": "\n<div class=\"viz-wrap\" data-viz=\"register\" role=\"group\" aria-label=\"Registration simulator\">\n  <div class=\"viz-title\">Try it: walk through registering for a course</div>\n  <div class=\"viz-chart\" id=\"viz-register-chart\">\n    <div class=\"viz-readout\" id=\"viz-register-progress\" aria-live=\"polite\"></div>\n    <div class=\"viz-list\" id=\"viz-register-step\"></div>\n    <div class=\"viz-btnrow\">\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-register-next\">Next</button>\n      <button class=\"viz-btn\" type=\"button\" id=\"viz-register-reset\">Reset</button>\n    </div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-register-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">Registration happens in Self Service, on the University Student Hub: search by course code, add a section to your schedule, check the semester, then click Register. Takeaway: if you cannot register, check the Approved tag &mdash; without it, go to the Advising tab and request a review, and remember electives may need instructor permission.</p>\n</div>", "packing": "\n<div class=\"viz-wrap\" data-viz=\"packing\" role=\"group\" aria-label=\"Packing game: hand luggage, checked, or do not bring\">\n  <div class=\"viz-title\">Try it: pack for Tulsa &mdash; tap an item, then tap a bin</div>\n  <div class=\"viz-chart\" id=\"viz-packing-chart\">\n    <div class=\"viz-sub\">Tap an item, then tap where it goes</div>\n    <div class=\"viz-chiprow\" id=\"viz-packing-items\">\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"passport\" aria-pressed=\"false\">Passport</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"i20\" aria-pressed=\"false\">Signed I-20</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"visa\" aria-pressed=\"false\">F-1 visa</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"letter\" aria-pressed=\"false\">Admission letter</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"cash\" aria-pressed=\"false\">$100&ndash;200 U.S. cash</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"clothes\" aria-pressed=\"false\">Breathable summer clothes</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"fruit\" aria-pressed=\"false\">Fruit</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"meat\" aria-pressed=\"false\">Meat</button>\n      <button class=\"viz-chip viz-item\" type=\"button\" data-item=\"tools\" aria-pressed=\"false\">Sharp kitchen tools</button>\n    </div>\n    <div class=\"viz-btnrow\">\n      <button class=\"viz-btn viz-bin\" type=\"button\" id=\"viz-packing-bin-hand\" data-bin=\"hand\">Hand luggage</button>\n      <button class=\"viz-btn viz-bin\" type=\"button\" id=\"viz-packing-bin-checked\" data-bin=\"checked\">Checked luggage</button>\n      <button class=\"viz-btn viz-bin\" type=\"button\" id=\"viz-packing-bin-none\" data-bin=\"none\">Do not bring</button>\n    </div>\n    <div class=\"viz-note\" id=\"viz-packing-feedback\" aria-live=\"polite\">Pick an item first.</div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-packing-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">Your passport, visa, signed I-20 and admission letter travel in your hand luggage &mdash; you show them at the airport. Takeaway: U.S. Customs prohibits fruit, meat and sharp kitchen tools, so those stay home; pack light, breathable summer clothes, because Tulsa summers are hot.</p>\n</div>", "contacts": "\n<div class=\"viz-wrap\" data-viz=\"contacts\" role=\"group\" aria-label=\"Who do you call? Campus contacts\">\n  <div class=\"viz-title\">Try it: who do you call?</div>\n  <div class=\"viz-chart\" id=\"viz-contacts-chart\">\n    <div class=\"viz-sub\">Pick a situation</div>\n    <div class=\"viz-chiprow\" id=\"viz-contacts-scenarios\">\n      <button class=\"viz-chip viz-scenario\" type=\"button\" data-scenario=\"id\" aria-pressed=\"false\">You need your student ID</button>\n      <button class=\"viz-chip viz-scenario\" type=\"button\" data-scenario=\"emergency\" aria-pressed=\"false\">Emergency on campus</button>\n      <button class=\"viz-chip viz-scenario\" type=\"button\" data-scenario=\"health\" aria-pressed=\"false\">Health forms and ISS check-in</button>\n    </div>\n    <div class=\"viz-sub\">Then tap the office to call</div>\n    <div class=\"viz-chiprow\" id=\"viz-contacts-offices\">\n      <button class=\"viz-chip viz-office\" type=\"button\" data-contact=\"parking\" aria-pressed=\"false\">Parking &amp; Card Services</button>\n      <button class=\"viz-chip viz-office\" type=\"button\" data-contact=\"security\" aria-pressed=\"false\">Campus Security</button>\n      <button class=\"viz-chip viz-office\" type=\"button\" data-contact=\"iss\" aria-pressed=\"false\">ISS</button>\n      <button class=\"viz-chip viz-office\" type=\"button\" data-contact=\"gradschool\" aria-pressed=\"false\">Graduate School Office</button>\n      <button class=\"viz-chip viz-office\" type=\"button\" data-contact=\"healthcenter\" aria-pressed=\"false\">Hurricane Health Center</button>\n    </div>\n    <div class=\"viz-list viz-contactlist\">\n      <div><strong>Parking &amp; Card Services</strong> &mdash; Student Union &middot; +1 918-631-3550</div>\n      <div><strong>Campus Security</strong> &mdash; Fisher Hall 1st Floor &middot; +1 918-631-5555</div>\n      <div><strong>ISS</strong> &mdash; Hardesty Hall 1st Floor &middot; +1 918-631-2329</div>\n      <div><strong>Graduate School Office</strong> &mdash; Lorton Hall &middot; +1 918-631-2336</div>\n      <div><strong>Hurricane Health Center</strong> &mdash; Holmes Student Center &middot; +1 918-631-2241</div>\n      <div><strong>Graduate advisor email</strong> &mdash; grad@utulsa.edu</div>\n    </div>\n  </div>\n  <div class=\"viz-readout\" id=\"viz-contacts-readout\" aria-live=\"polite\"></div>\n  <p class=\"viz-cap\">Save the numbers before you need them: Campus Security is 24/7, and for anything else the right office is usually one building away. Takeaway: your student ID comes from Parking &amp; Card Services, emergencies go to Campus Security, and health forms plus ISS check-in go to ISS in Hardesty Hall.</p>\n</div>"};
+
+      /* ---------- MSBA Orientation visuals: pure math (unit-tested) + drawing ---------- */
+      function vizNum(n, d){ var f = Math.pow(10, d || 0); return String(Math.round(n * f) / f); }
+      function vizPt(x, y){ return vizNum(x, 1) + ',' + vizNum(y, 1); }
+      function vizLinePath(pts){
+        var s = 'M' + vizPt(pts[0][0], pts[0][1]);
+        for (var i = 1; i < pts.length; i++) s += ' L' + vizPt(pts[i][0], pts[i][1]);
+        return s;
+      }
+      function vizAreaPath(xs, ys, baseY){
+        var s = 'M' + vizPt(xs[0], baseY);
+        for (var i = 0; i < xs.length; i++) s += ' L' + vizPt(xs[i], ys[i]);
+        s += ' L' + vizPt(xs[xs.length - 1], baseY) + ' Z';
+        return s;
+      }
+      function vizSvg(w, h, inner, aria){ return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="' + aria + '">' + inner + '</svg>'; }
+      function vizEl(id){ return document.getElementById(id); }
+      function vizSetText(id, s){ var e = vizEl(id); if (e) e.textContent = s; }
+      function vizX(v, d0, d1, p0, p1){ return p0 + (v - d0) * (p1 - p0) / (d1 - d0); }
+      function vizY(v, d0, d1, p0, p1){ return p1 - (v - d0) * (p1 - p0) / (d1 - d0); }
+      function vizAxis(x0, y0, x1, y1, color){ return '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="' + (color || '#2b2620') + '" stroke-width="1.5"/>'; }
+      function vizTickLabel(x, y, s, anchor){ return '<text x="' + vizNum(x, 1) + '" y="' + vizNum(y, 1) + '" font-size="12" fill="#6b6257" text-anchor="' + (anchor || 'middle') + '">' + s + '</text>'; }
+      function vizEsc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+      /* ---------- Source data (msba-program.md only) ---------- */
+      var vizCoreCourses = [
+        { code: 'QM 7003', title: 'Business Decision Models', cr: 3 },
+        { code: 'QM 7023', title: 'Statistics and Data Visualization', cr: 3 },
+        { code: 'QM 7063', title: 'Data Mining and Predictive Analytics', cr: 3 },
+        { code: 'QM 7073', title: 'Foundations of Analytics', cr: 3 },
+        { code: 'QM 7083', title: 'Business Analytics Practicum', cr: 3 },
+        { code: 'QM 7093', title: 'Enterprise Data Systems', cr: 3 },
+        { code: 'QM 7103', title: 'Analytics Programming', cr: 3 }
+      ];
+      var vizSemesterCourses = {
+        fall: [
+          { code: 'QM 7023', title: 'Statistics and Data Visualization' },
+          { code: 'QM 7003', title: 'Business Decision Models' },
+          { code: 'QM 7073', title: 'Foundations of Analytics' },
+          { code: 'QM 7103', title: 'Analytics Programming' }
+        ],
+        spring: [
+          { code: 'QM 7023', title: 'Statistics and Data Visualization' },
+          { code: 'QM 7063', title: 'Data Mining and Predictive Analytics' },
+          { code: 'QM 7073', title: 'Foundations of Analytics' },
+          { code: 'QM 7093', title: 'Enterprise Data Systems' }
+        ],
+        summer: [
+          { code: 'QM 7083', title: 'Business Analytics Practicum' }
+        ]
+      };
+      var vizFlowSteps = {
+        desc: { name: 'Descriptive', course: 'QM 7023 Statistics and Data Visualization', tool: 'R' },
+        pred: { name: 'Predictive', course: 'QM 7063 Data Mining and Predictive Analytics', tool: 'Python' },
+        presc: { name: 'Prescriptive', course: 'QM 7003 Business Decision Models', tool: 'decision models' },
+        sql: { name: 'SQL', course: 'QM 7093 Enterprise Data Systems', tool: 'SQL' }
+      };
+      var vizFocusAreas = {
+        marketing: { name: 'Marketing & Consumer Behavior', electives: ['MBA 7153', 'MBA 7133', 'MKTG 7013'] },
+        forensics: { name: 'Accounting Forensics', electives: ['ACCT 6243', 'ACCT 7043', 'ACCT 7113', 'ACCT 7283'] },
+        operations: { name: 'Operations Management', electives: ['MBA 7163', 'MBA 7033', 'QM 7053'] },
+        infosys: { name: 'Information Systems', electives: ['BIS 6043', 'BIS 6073', 'ACCT 6143'] },
+        finance: { name: 'Finance', electives: ['FIN 7213', 'FIN 7023'] },
+        healthcare: { name: 'Healthcare', electives: ['CS 6643', 'CS 6653', 'PSY 7053', 'PSY 7343', 'DNP 8053', 'DNP 9023', 'DNP 9063', 'BIOL 6333'] },
+        energy: { name: 'Energy', electives: ['MEB 7033', 'EMGT 6013', 'EMGT 6073'] }
+      };
+      var vizTimelineData = {
+        'fall|16mo': [
+          { term: 'FALL 1', lo: 9, hi: 9, courses: 'QM 7023 + QM 7073 + QM 7103' },
+          { term: 'SPRING', lo: 9, hi: 9, courses: 'QM 7063 + QM 7093 + QM 7503 or elective' },
+          { term: 'SUMMER', lo: 3, hi: 3, courses: 'QM 7083' },
+          { term: 'FALL 2', lo: 9, hi: 9, courses: 'QM 7003 + QM 7413 or elective + QM 7363 or elective' }
+        ],
+        'fall|1yr': [
+          { term: 'FALL', lo: 12, hi: 12, courses: 'QM 7023 + QM 7103 + QM 7003 + QM 7413 or elective' },
+          { term: 'SPRING', lo: 15, hi: 15, courses: 'QM 7063 + QM 7093 + QM 7073 + QM 7503 or elective + elective' },
+          { term: 'SUMMER', lo: 3, hi: 3, courses: 'QM 7083' }
+        ],
+        'spring|16mo': [
+          { term: 'SPRING 1', lo: 9, hi: 9, courses: 'QM 7023 + QM 7073 + QM 7063' },
+          { term: 'SUMMER', lo: 3, hi: 3, courses: 'QM 7083' },
+          { term: 'FALL 1', lo: 9, hi: 12, courses: 'QM 7003 + QM 7103 + QM 7413 or elective + QM 7363 or elective' },
+          { term: 'SPRING 2', lo: 6, hi: 9, courses: 'QM 7093 + QM 7503 or elective + elective' }
+        ]
+      };
+      var vizPracticumPaths = {
+        internship: 'Internship — in the U.S. or international, related to your major.',
+        project: 'Immersive project — an analytics project with real business data.',
+        research: 'Faculty research — collaborate with faculty, with a research and publication opportunity.'
+      };
+      var vizRegisterStepsData = [
+        { title: 'Search by course code', body: 'In Self Service, search by course code — it is the easiest way to find a course. Type the code below, or tap the button to fill it in.' },
+        { title: 'View Available Sections', body: 'Open the course and view its available sections for the term.' },
+        { title: 'Add section to Schedule', body: 'Add the section you want to your Schedule.' },
+        { title: 'Check the semester, click Register', body: 'Back in Schedule, check that the semester is the right one, then click Register.' },
+        { title: 'Result: Registered', body: 'Once registered it says Registered. If you cannot register, check the Approved tag — if there is no Approved tag, go to the Advising tab and request a review. Electives may need instructor permission.' }
+      ];
+      var vizPackingItems = {
+        passport: { label: 'Passport', bin: 'hand' },
+        i20: { label: 'Signed I-20', bin: 'hand' },
+        visa: { label: 'F-1 visa', bin: 'hand' },
+        letter: { label: 'Admission letter', bin: 'hand' },
+        cash: { label: '$100–200 U.S. cash', bin: 'hand' },
+        clothes: { label: 'Breathable summer clothes', bin: 'checked' },
+        fruit: { label: 'Fruit', bin: 'none' },
+        meat: { label: 'Meat', bin: 'none' },
+        tools: { label: 'Sharp kitchen tools', bin: 'none' }
+      };
+      var vizPackingBins = { hand: 'Hand luggage', checked: 'Checked luggage', none: 'Do not bring' };
+      var vizContactsData = {
+        id: { contact: 'parking', label: 'You need your student ID', detail: 'Parking & Card Services — Student Union · +1 918-631-3550' },
+        emergency: { contact: 'security', label: 'Emergency on campus', detail: 'Campus Security — Fisher Hall 1st Floor · +1 918-631-5555 (24/7)' },
+        health: { contact: 'iss', label: 'Health forms and ISS check-in', detail: 'ISS — Hardesty Hall 1st Floor · +1 918-631-2329' }
+      };
+      var vizContactDetails = {
+        parking: 'Parking & Card Services — Student Union · +1 918-631-3550',
+        security: 'Campus Security — Fisher Hall 1st Floor · +1 918-631-5555',
+        iss: 'ISS — Hardesty Hall 1st Floor · +1 918-631-2329',
+        gradschool: 'Graduate School Office — Lorton Hall · +1 918-631-2336',
+        healthcenter: 'Hurricane Health Center — Holmes Student Center · +1 918-631-2241'
+      };
+
+      /* ---------- Pure functions (every number lives here) ---------- */
+      function vizCreditSums(coreCrs, elecCrs){
+        var core = 0, elec = 0, i;
+        for (i = 0; i < coreCrs.length; i++) core += coreCrs[i];
+        for (i = 0; i < elecCrs.length; i++) elec += elecCrs[i];
+        var total = core + elec;
+        return { core: core, elec: elec, total: total, complete: (core === 21 && elec === 9 && total === 30) };
+      }
+      function vizChecklistCount(done){
+        var n = 0;
+        for (var i = 0; i < done.length; i++) if (done[i]) n++;
+        return n;
+      }
+      function vizSemesterCourseList(term){
+        var list = vizSemesterCourses[term] || [];
+        return list.slice();
+      }
+      function vizFlowDetail(key){
+        return vizFlowSteps[key] || null;
+      }
+      function vizFocusElectives(area){
+        var a = vizFocusAreas[area];
+        return a ? a.electives.slice() : [];
+      }
+      function vizFocusCredits(n){ return 3 * n; }
+      function vizTimelineTerms(start, pace){
+        if (start === 'spring' && pace === '1yr') return null;
+        var key = start + '|' + pace;
+        var terms = vizTimelineData[key] || [];
+        return terms.slice();
+      }
+      function vizTimelineTotal(terms){
+        var lo = 0, hi = 0;
+        for (var i = 0; i < terms.length; i++){ lo += terms[i].lo; hi += terms[i].hi; }
+        return { lo: lo, hi: hi };
+      }
+      function vizPracticumEligible(credits){ return credits >= 9; }
+      function vizRegisterSteps(){ return vizRegisterStepsData.slice(); }
+      function vizPackingCorrect(item){
+        var it = vizPackingItems[item];
+        return it ? it.bin : null;
+      }
+      function vizPackingWhy(item, bin){
+        var it = vizPackingItems[item];
+        if (!it) return '';
+        if (bin === it.bin) return '';
+        if (it.bin === 'hand' && bin === 'checked'){
+          if (item === 'cash') return 'Keep your cash in your hand luggage.';
+          return it.label + ' belongs in your hand luggage — you show it at the airport, and checked bags are out of reach.';
+        }
+        if (it.bin === 'hand' && bin === 'none'){
+          if (item === 'cash') return 'Bring $100–200 U.S. cash in your hand luggage — you will want cash on arrival.';
+          return 'You need ' + it.label.toLowerCase() + ' to enter the U.S. — pack it in your hand luggage.';
+        }
+        if (it.bin === 'checked' && bin === 'hand') return 'Summer clothes go in checked luggage — save your hand luggage for your documents.';
+        if (it.bin === 'checked' && bin === 'none') return 'Pack light, breathable summer clothes — Tulsa summers are hot.';
+        if (it.bin === 'none') return 'U.S. Customs prohibits ' + it.label.toLowerCase() + ' — do not bring it.';
+        return '';
+      }
+      function vizPackingScore(placed){
+        var n = 0, k;
+        for (k in placed){ if (placed.hasOwnProperty(k) && placed[k] === vizPackingCorrect(k)) n++; }
+        return n;
+      }
+      function vizContactsAnswer(scenario){
+        var s = vizContactsData[scenario];
+        return s ? s.contact : null;
+      }
+      function vizContactsScore(done){
+        var n = 0;
+        for (var i = 0; i < done.length; i++) if (done[i]) n++;
+        return n;
+      }
+
+      function vizInitCredits(w){
+        var chart = vizEl('viz-credits-chart');
+        if (!chart) return;
+        var chips = chart.querySelectorAll('.viz-chip');
+        function draw(){
+          var coreCrs = [], elecCrs = [];
+          for (var i = 0; i < chips.length; i++){
+            if (chips[i].getAttribute('aria-pressed') !== 'true') continue;
+            var cr = parseInt(chips[i].getAttribute('data-cr'), 10) || 0;
+            if (chips[i].getAttribute('data-kind') === 'core') coreCrs.push(cr);
+            else elecCrs.push(cr);
+          }
+          var s = vizCreditSums(coreCrs, elecCrs);
+          var msg = 'Core ' + s.core + '/21 · Electives ' + s.elec + '/9 · Total ' + s.total + '/30.';
+          if (s.complete) msg += ' Complete — 21 core + 9 elective = 30 credits. That is the whole MSBA.';
+          else if (s.core < 21) msg += ' The 7 core courses are required — keep all 7 selected.';
+          else if (s.elec > 9) msg += ' That is more than 9 elective credits — tap one off to land on 9.';
+          vizSetText('viz-credits-readout', msg);
+        }
+        for (var j = 0; j < chips.length; j++){
+          chips[j].addEventListener('click', function(){
+            var on = this.getAttribute('aria-pressed') === 'true';
+            this.setAttribute('aria-pressed', on ? 'false' : 'true');
+            draw();
+          });
+        }
+        draw();
+      }
+
+      function vizInitChecklist(w){
+        var chart = vizEl('viz-checklist-chart');
+        if (!chart) return;
+        var rows = chart.querySelectorAll('.viz-check');
+        var gre = vizEl('viz-checklist-gre');
+        var note = vizEl('viz-checklist-gre-note');
+        function draw(){
+          var done = [];
+          for (var i = 0; i < rows.length; i++) done.push(rows[i].getAttribute('aria-pressed') === 'true');
+          var n = vizChecklistCount(done);
+          var msg = n + ' of 5 checked.';
+          if (n === 5) msg += ' All five checked — you have what admission asks for.';
+          vizSetText('viz-checklist-readout', msg);
+        }
+        for (var j = 0; j < rows.length; j++){
+          rows[j].addEventListener('click', function(){
+            var on = this.getAttribute('aria-pressed') === 'true';
+            this.setAttribute('aria-pressed', on ? 'false' : 'true');
+            draw();
+          });
+        }
+        if (gre) gre.addEventListener('click', function(){
+          var on = gre.getAttribute('aria-pressed') === 'true';
+          gre.setAttribute('aria-pressed', on ? 'false' : 'true');
+          if (note) note.hidden = on;
+        });
+        draw();
+      }
+
+      function vizInitSemestermap(w){
+        var chart = vizEl('viz-semestermap-chart');
+        if (!chart) return;
+        var term = 'fall';
+        var btns = { fall: vizEl('viz-semestermap-fall'), spring: vizEl('viz-semestermap-spring'), summer: vizEl('viz-semestermap-summer') };
+        var list = vizEl('viz-semestermap-list');
+        function draw(){
+          var courses = vizSemesterCourseList(term);
+          var name = term === 'fall' ? 'Fall' : term === 'spring' ? 'Spring' : 'Summer';
+          var html = '';
+          for (var i = 0; i < courses.length; i++){
+            html += '<div><strong>' + vizEsc(courses[i].code) + '</strong> — ' + vizEsc(courses[i].title) + '</div>';
+          }
+          if (list) list.innerHTML = html;
+          var k;
+          for (k in btns){ if (btns[k]) btns[k].setAttribute('aria-pressed', k === term ? 'true' : 'false'); }
+          vizSetText('viz-semestermap-readout', name + ': ' + courses.length + ' core course' + (courses.length === 1 ? '' : 's') + ' run' + (courses.length === 1 ? 's' : '') + ' in ' + name + ' — ' + courses.map(function(c){ return c.code; }).join(', ') + '.');
+        }
+        var t;
+        for (t in btns){
+          (function(key){
+            if (btns[key]) btns[key].addEventListener('click', function(){ term = key; draw(); });
+          })(t);
+        }
+        draw();
+      }
+
+      function vizInitAnalyticsflow(w){
+        var chart = vizEl('viz-analyticsflow-chart');
+        if (!chart) return;
+        var sel = 'desc';
+        var btns = {
+          desc: vizEl('viz-analyticsflow-desc'), pred: vizEl('viz-analyticsflow-pred'),
+          presc: vizEl('viz-analyticsflow-presc'), sql: vizEl('viz-analyticsflow-sql')
+        };
+        function draw(){
+          var d = vizFlowDetail(sel);
+          var k;
+          for (k in btns){ if (btns[k]) btns[k].setAttribute('aria-pressed', k === sel ? 'true' : 'false'); }
+          if (d) vizSetText('viz-analyticsflow-readout', d.name + ' — ' + d.course + ' (tool: ' + d.tool + ').');
+        }
+        var key;
+        for (key in btns){
+          (function(k){
+            if (btns[k]) btns[k].addEventListener('click', function(){ sel = k; draw(); });
+          })(key);
+        }
+        draw();
+      }
+
+      function vizInitFocuspicker(w){
+        var chart = vizEl('viz-focuspicker-chart');
+        if (!chart) return;
+        var area = 'marketing';
+        var picked = {};
+        var areasEl = vizEl('viz-focuspicker-areas');
+        var elecEl = vizEl('viz-focuspicker-electives');
+        var planEl = vizEl('viz-focuspicker-plan');
+        var order = ['marketing', 'forensics', 'operations', 'infosys', 'finance', 'healthcare', 'energy'];
+        function pickedCount(){
+          var n = 0, c;
+          for (c in picked){ if (picked.hasOwnProperty(c)) n++; }
+          return n;
+        }
+        function draw(){
+          var html = '';
+          for (var a = 0; a < order.length; a++){
+            var k = order[a];
+            html += '<button class="viz-chip" type="button" data-area="' + k + '" aria-pressed="' + (k === area ? 'true' : 'false') + '">' + vizEsc(vizFocusAreas[k].name) + '</button>';
+          }
+          if (areasEl) areasEl.innerHTML = html;
+          var electives = vizFocusElectives(area);
+          var eh = '';
+          for (var i = 0; i < electives.length; i++){
+            var code = electives[i];
+            eh += '<button class="viz-chip" type="button" data-code="' + code + '" aria-pressed="' + (picked[code] ? 'true' : 'false') + '">' + vizEsc(code) + ' · 3 cr</button>';
+          }
+          if (elecEl) elecEl.innerHTML = eh;
+          var codes = [], c2;
+          for (c2 in picked){ if (picked.hasOwnProperty(c2)) codes.push(c2); }
+          codes.sort();
+          if (planEl) planEl.innerHTML = codes.length ? '<div>' + codes.map(vizEsc).join(' · ') + '</div>' : '<div>No electives picked yet — tap one above.</div>';
+          var cr = vizFocusCredits(pickedCount());
+          var msg = cr + ' / 9 elective credits.';
+          if (cr === 9) msg += ' That is 9 — your focus is set.';
+          else if (cr > 9) msg += ' That is more than 9 — tap one off to land on 9.';
+          vizSetText('viz-focuspicker-readout', msg);
+          var areaBtns = areasEl ? areasEl.querySelectorAll('[data-area]') : [];
+          for (var j = 0; j < areaBtns.length; j++){
+            areaBtns[j].addEventListener('click', function(){
+              area = this.getAttribute('data-area');
+              draw();
+            });
+          }
+          var elecBtns = elecEl ? elecEl.querySelectorAll('[data-code]') : [];
+          for (var m = 0; m < elecBtns.length; m++){
+            elecBtns[m].addEventListener('click', function(){
+              var cd = this.getAttribute('data-code');
+              if (picked[cd]) delete picked[cd];
+              else picked[cd] = true;
+              draw();
+            });
+          }
+        }
+        draw();
+      }
+
+      function vizInitTimeline(w){
+        var chart = vizEl('viz-timeline-chart');
+        if (!chart) return;
+        var start = 'fall', pace = '16mo';
+        var termsEl = vizEl('viz-timeline-terms');
+        var btns = {
+          fall: vizEl('viz-timeline-fall'), spring: vizEl('viz-timeline-spring'),
+          '16mo': vizEl('viz-timeline-16mo'), '1yr': vizEl('viz-timeline-1yr')
+        };
+        function draw(){
+          if (btns.fall) btns.fall.setAttribute('aria-pressed', start === 'fall' ? 'true' : 'false');
+          if (btns.spring) btns.spring.setAttribute('aria-pressed', start === 'spring' ? 'true' : 'false');
+          if (btns['16mo']) btns['16mo'].setAttribute('aria-pressed', pace === '16mo' ? 'true' : 'false');
+          if (btns['1yr']) btns['1yr'].setAttribute('aria-pressed', pace === '1yr' ? 'true' : 'false');
+          var terms = vizTimelineTerms(start, pace);
+          if (!terms){
+            if (termsEl) termsEl.innerHTML = '<div class="viz-note">The 1-year intensive path starts in Fall — switch to Fall start to see it.</div>';
+            vizSetText('viz-timeline-readout', 'The 1-year intensive path starts in Fall — switch to Fall start to see it.');
+            return;
+          }
+          var W = 560, L = 118, R = 548, T = 14, rowH = 66, barH = 20;
+          var H = T + terms.length * rowH + 8;
+          var inner = '';
+          var runLo = 0, runHi = 0;
+          for (var i = 0; i < terms.length; i++){
+            var y = T + i * rowH;
+            var t = terms[i];
+            var loX = L + (t.lo / 15) * (R - L);
+            var hiX = L + (t.hi / 15) * (R - L);
+            runLo += t.lo; runHi += t.hi;
+            inner += '<text x="8" y="' + (y + 16) + '" font-size="13" font-weight="700" fill="#1f3a5f">' + vizEsc(t.term) + '</text>';
+            inner += '<rect x="' + vizNum(L, 1) + '" y="' + y + '" width="' + vizNum(Math.max(loX - L, 2), 1) + '" height="' + barH + '" fill="#0d9488"/>';
+            if (t.hi > t.lo) inner += '<rect x="' + vizNum(loX, 1) + '" y="' + y + '" width="' + vizNum(hiX - loX, 1) + '" height="' + barH + '" fill="#0d9488" fill-opacity="0.35"/>';
+            var crLabel = t.lo === t.hi ? t.lo + ' cr' : t.lo + '–' + t.hi + ' cr';
+            inner += '<text x="' + vizNum(hiX + 6, 1) + '" y="' + (y + 15) + '" font-size="12" font-weight="700" fill="#1f3a5f">' + crLabel + '</text>';
+            inner += '<text x="' + L + '" y="' + (y + 38) + '" font-size="12" fill="#2b2620">' + vizEsc(t.courses) + '</text>';
+            var runLabel = runLo === runHi ? 'Running total: ' + runLo : 'Running total: ' + runLo + '–' + runHi;
+            inner += '<text x="' + L + '" y="' + (y + 54) + '" font-size="12" fill="#6b6257">' + runLabel + '</text>';
+          }
+          if (termsEl) termsEl.innerHTML = vizSvg(W, H, inner, 'Term-by-term credit bars, maximum 15 credits a term');
+          var total = vizTimelineTotal(terms);
+          var startName = start === 'fall' ? 'Fall start' : 'Spring start';
+          var paceName = pace === '16mo' ? '16-month pace' : '1-year intensive';
+          var msg;
+          if (total.lo === total.hi) msg = startName + ', ' + paceName + ': total ' + total.lo + ' credits over ' + terms.length + ' terms.';
+          else msg = startName + ', ' + paceName + ': total ' + total.lo + '–' + total.hi + ' credits depending on your electives — choose your load so the terms add to 30.';
+          vizSetText('viz-timeline-readout', msg);
+        }
+        if (btns.fall) btns.fall.addEventListener('click', function(){ start = 'fall'; draw(); });
+        if (btns.spring) btns.spring.addEventListener('click', function(){ start = 'spring'; draw(); });
+        if (btns['16mo']) btns['16mo'].addEventListener('click', function(){ pace = '16mo'; draw(); });
+        if (btns['1yr']) btns['1yr'].addEventListener('click', function(){ pace = '1yr'; draw(); });
+        draw();
+      }
+
+      function vizInitPracticum(w){
+        var chart = vizEl('viz-practicum-chart');
+        if (!chart) return;
+        var sel = null, credits = 0;
+        var btns = {
+          internship: vizEl('viz-practicum-internship'), project: vizEl('viz-practicum-project'),
+          research: vizEl('viz-practicum-research')
+        };
+        var note = vizEl('viz-practicum-thesis');
+        function draw(){
+          var k;
+          for (k in btns){ if (btns[k]) btns[k].setAttribute('aria-pressed', k === sel ? 'true' : 'false'); }
+          if (sel) vizSetText('viz-practicum-readout', vizPracticumPaths[sel]);
+          else vizSetText('viz-practicum-readout', 'Pick a path above to see what it is.');
+          var msg = credits + ' / 9 graduate QM credits.';
+          if (vizPracticumEligible(credits)) msg = 'Eligible — 9 graduate QM credits done.';
+          vizSetText('viz-practicum-credits', msg);
+          if (note) note.hidden = !vizPracticumEligible(credits);
+        }
+        var key;
+        for (key in btns){
+          (function(k){
+            if (btns[k]) btns[k].addEventListener('click', function(){ sel = k; draw(); });
+          })(key);
+        }
+        var add = vizEl('viz-practicum-add');
+        if (add) add.addEventListener('click', function(){
+          if (credits < 9) credits += 3;
+          draw();
+        });
+        var reset = vizEl('viz-practicum-reset');
+        if (reset) reset.addEventListener('click', function(){ credits = 0; draw(); });
+        draw();
+      }
+
+      function vizInitRegister(w){
+        var chart = vizEl('viz-register-chart');
+        if (!chart) return;
+        var step = 0, code = 'QM 7073';
+        var steps = vizRegisterSteps();
+        var stepEl = vizEl('viz-register-step');
+        var next = vizEl('viz-register-next');
+        var reset = vizEl('viz-register-reset');
+        function draw(){
+          vizSetText('viz-register-progress', 'Step ' + (step + 1) + ' of 5');
+          var s = steps[step];
+          var html = '<div class="viz-steptext"><strong>' + (step + 1) + '. ' + vizEsc(s.title) + '</strong><br>' + vizEsc(s.body) + '</div>';
+          if (step === 0){
+            html += '<input class="viz-input" type="text" id="viz-register-code" value="' + vizEsc(code) + '" aria-label="Course code to search for">';
+            html += '<div class="viz-btnrow"><button class="viz-btn" type="button" id="viz-register-fill">Use QM 7073</button></div>';
+          }
+          if (stepEl) stepEl.innerHTML = html;
+          if (step === 0){
+            var input = vizEl('viz-register-code');
+            if (input) input.addEventListener('input', function(){ code = input.value; });
+            var fill = vizEl('viz-register-fill');
+            if (fill) fill.addEventListener('click', function(){
+              code = 'QM 7073';
+              if (input) input.value = code;
+            });
+          }
+          if (next) next.disabled = step >= 4;
+          if (step >= 4) vizSetText('viz-register-readout', 'Registered! You searched for ' + code + ' and enrolled for the term.');
+          else vizSetText('viz-register-readout', 'Keep going — step ' + (step + 1) + ' of 5.');
+        }
+        if (next) next.addEventListener('click', function(){ if (step < 4){ step++; draw(); } });
+        if (reset) reset.addEventListener('click', function(){ step = 0; code = 'QM 7073'; draw(); });
+        draw();
+      }
+
+      function vizInitPacking(w){
+        var chart = vizEl('viz-packing-chart');
+        if (!chart) return;
+        var selected = null;
+        var placed = {};
+        var itemsEl = vizEl('viz-packing-items');
+        var feedback = vizEl('viz-packing-feedback');
+        function itemButtons(){ return itemsEl ? itemsEl.querySelectorAll('.viz-item') : []; }
+        function draw(){
+          var n = vizPackingScore(placed);
+          var msg = n + ' / 9 packed right.';
+          if (n === 9) msg += ' All packed — ready for Tulsa!';
+          vizSetText('viz-packing-readout', msg);
+        }
+        function setFeedback(s){ if (feedback) feedback.textContent = s; }
+        var btns = itemButtons();
+        for (var i = 0; i < btns.length; i++){
+          btns[i].addEventListener('click', function(){
+            if (this.disabled) return;
+            var it = this.getAttribute('data-item');
+            selected = it;
+            var all = itemButtons();
+            for (var j = 0; j < all.length; j++) all[j].setAttribute('aria-pressed', all[j].getAttribute('data-item') === it ? 'true' : 'false');
+            setFeedback('Now tap a bin for ' + vizPackingItems[it].label + '.');
+          });
+        }
+        var bins = chart.querySelectorAll('.viz-bin');
+        for (var b = 0; b < bins.length; b++){
+          bins[b].addEventListener('click', function(){
+            if (!selected){ setFeedback('Pick an item first.'); return; }
+            var bin = this.getAttribute('data-bin');
+            var it = selected;
+            var label = vizPackingItems[it].label;
+            if (vizPackingCorrect(it) === bin){
+              placed[it] = bin;
+              var all = itemButtons();
+              for (var j = 0; j < all.length; j++){
+                if (all[j].getAttribute('data-item') === it){
+                  all[j].disabled = true;
+                  all[j].classList.add('viz-done');
+                  all[j].setAttribute('aria-pressed', 'false');
+                  all[j].textContent = label + ' ✓';
+                }
+              }
+              selected = null;
+              setFeedback('Right — ' + label + ' goes in ' + vizPackingBins[bin] + '.');
+              draw();
+            } else {
+              setFeedback(vizPackingWhy(it, bin));
+            }
+          });
+        }
+        draw();
+      }
+
+      function vizInitContacts(w){
+        var chart = vizEl('viz-contacts-chart');
+        if (!chart) return;
+        var scenario = null;
+        var done = { id: false, emergency: false, health: false };
+        var scenEl = vizEl('viz-contacts-scenarios');
+        function draw(){
+          var n = vizContactsScore([done.id, done.emergency, done.health]);
+          var msg = n + ' / 3.';
+          if (n === 3) msg += ' You know who to call.';
+          vizSetText('viz-contacts-readout', msg);
+        }
+        function scenarioButtons(){ return scenEl ? scenEl.querySelectorAll('.viz-scenario') : []; }
+        var sBtns = scenarioButtons();
+        for (var i = 0; i < sBtns.length; i++){
+          sBtns[i].addEventListener('click', function(){
+            scenario = this.getAttribute('data-scenario');
+            var all = scenarioButtons();
+            for (var j = 0; j < all.length; j++) all[j].setAttribute('aria-pressed', all[j].getAttribute('data-scenario') === scenario ? 'true' : 'false');
+            if (done[scenario]) vizSetText('viz-contacts-readout', 'Already answered — pick another situation.');
+            else vizSetText('viz-contacts-readout', vizContactsData[scenario].label + ' — now tap the office to call.');
+          });
+        }
+        var offices = chart.querySelectorAll('.viz-office');
+        for (var o = 0; o < offices.length; o++){
+          offices[o].addEventListener('click', function(){
+            if (!scenario){ vizSetText('viz-contacts-readout', 'Pick a situation first.'); return; }
+            if (done[scenario]){ vizSetText('viz-contacts-readout', 'Already answered — pick another situation.'); return; }
+            var contact = this.getAttribute('data-contact');
+            var n;
+            if (contact === vizContactsAnswer(scenario)){
+              var sc = scenario;
+              done[sc] = true;
+              var all = scenarioButtons();
+              for (var j = 0; j < all.length; j++){
+                if (all[j].getAttribute('data-scenario') === sc){
+                  all[j].disabled = true;
+                  all[j].classList.add('viz-done');
+                  all[j].setAttribute('aria-pressed', 'false');
+                }
+              }
+              scenario = null;
+              n = vizContactsScore([done.id, done.emergency, done.health]);
+              vizSetText('viz-contacts-readout', 'Correct — ' + vizContactsData[sc].detail + '. ' + n + ' / 3.' + (n === 3 ? ' You know who to call.' : ''));
+            } else {
+              vizSetText('viz-contacts-readout', 'Not that office — try another one.');
+            }
+          });
+        }
+        draw();
+      }
+
+      var vizInit = {
+        credits: vizInitCredits, checklist: vizInitChecklist, semestermap: vizInitSemestermap,
+        analyticsflow: vizInitAnalyticsflow, focuspicker: vizInitFocuspicker, timeline: vizInitTimeline,
+        practicum: vizInitPracticum, register: vizInitRegister, packing: vizInitPacking,
+        contacts: vizInitContacts
+      };
+      function initVisuals(){
+        if (!document.querySelectorAll) return;
+        var wraps = document.querySelectorAll('.viz-wrap');
+        for (var i = 0; i < wraps.length; i++){
+          var w = wraps[i];
+          if (!w || w.getAttribute('data-done')) continue;
+          var key = w.getAttribute('data-viz');
+          try {
+            if (vizInit[key]) vizInit[key](w);
+            /* Mark done only after the init returned cleanly: a visual
+               whose init throws is retried on the next renderStep instead
+               of being skipped forever. */
+            w.setAttribute('data-done', '1');
+          } catch (e) { /* one broken visual must not break the lesson */ }
+        }
+      }
+
+      function renderVisual(key){
+        if (VIZHTML[key]) return VIZHTML[key];
+        if (key === "dataflow") return '<div class="viz viz-flow" role="img" aria-label="Data becomes information, then a decision"><span class="viz-step">Raw data</span><span class="viz-arrow">→</span><span class="viz-step">Organized</span><span class="viz-arrow">→</span><span class="viz-step">Information</span><span class="viz-arrow">→</span><span class="viz-step">Decision</span></div>';
+        if (key === "lenses") return '<div class="viz viz-cards">' +
+          '<div class="viz-card"><b>Descriptive</b><span>What happened? Last quarter’s sales by region.</span></div>' +
+          '<div class="viz-card"><b>Predictive</b><span>What will happen? Next quarter’s demand.</span></div>' +
+          '<div class="viz-card"><b>Prescriptive</b><span>What should we do? The markdown schedule.</span></div></div>';
+        if (key === "fivevs") return '<div class="viz viz-vs">' +
+          '<span class="viz-v">Volume<span>how much</span></span>' +
+          '<span class="viz-v">Velocity<span>how fast</span></span>' +
+          '<span class="viz-v">Variety<span>how many kinds</span></span>' +
+          '<span class="viz-v">Veracity<span>how much to trust</span></span>' +
+          '<span class="viz-v gold">Value<span>what decision improves</span></span></div>';
+        if (key === "sentence") return '<div class="viz viz-sent">Should <b>owner</b> <b>decision</b>, choosing among <b>alternatives</b>, judged on <b>criteria</b>?</div>';
+        return "";
+      }
+      function renderPagedLesson(ep, li){
+        var L = ep.lessons[li];
+        var total = lessonPages(ep, li);
+        var pg = state.page;
+        var lastLesson = li === ep.lessons.length - 1;
+        var isGame = !!L.game && pg >= L.pages.length;
+        var isLastPage = pg === total - 1;
+        $("p-phase").textContent = "Phase 1 · Micro-lessons — " + (li + 1) + " of " + ep.lessons.length + " · Page " + (pg + 1) + " of " + total;
+        var html = '<span class="lesson-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5z"/></svg> Micro-lesson ' + (li + 1) + '</span>';
+        if (li === 0 && pg === 0 && ep.intro){
+          html += '<div class="drk-intro"><strong>A note from Dr. K</strong>' + ep.intro + '</div>';
+        }
+        if (isGame){
+          html += '<h3>' + L.game.title + '</h3><div id="game-box"></div>';
+        } else {
+          var P = L.pages[pg];
+          html += '<h3>' + P.h + '</h3>' +
+            P.body.map(function(p){ return "<p>" + p + "</p>"; }).join("") +
+            (P.visual ? renderVisual(P.visual) : "") +
+            (P.visuals ? P.visuals.map(function(k){ return renderVisual(k); }).join("") : "") +
+            (P.aside ? '<div class="drk-aside">' + P.aside + '</div>' : "") +
+            (pg === L.pages.length - 1 ? '<div class="powerup"><strong>' + (ep.host ? ep.host + "’s field tip" : "Power-up · Field tip") + '</strong>' + L.tip + '</div>' : "");
+        }
+        html += '<div class="stage-actions">' +
+          ((li > 0 || pg > 0) ? '<button class="btn btn-ghost" id="btn-back" type="button">← Back</button>' : "") +
+          '<span class="spacer"></span><span class="xp-pop">' + ((isLastPage && !state.awarded["L" + state.current + "-" + li]) ? "+" + XP_LESSON + " XP" : "") + '</span>' +
+          '<button class="btn btn-gold" id="btn-next" type="button">' + (isLastPage ? (lastLesson ? "Start the checkpoint challenge →" : "Got it — next lesson →") : "Next page →") + '</button>' +
+          '</div>';
+        $("p-stage").innerHTML = html;
+        if (isGame) renderGame(L.game, li);
+        var back = $("btn-back");
+        if (back) back.addEventListener("click", function(){
+          if (state.page > 0){ state.page--; }
+          else { state.step--; state.page = lessonPages(ep, state.step) - 1; }
+          renderStep();
+        });
+        $("btn-next").addEventListener("click", function(){
+          if (!isLastPage){ state.page++; renderStep(); return; }
+          awardXP("L" + state.current + "-" + li, XP_LESSON);
+          state.step++; state.page = 0; renderStep();
+        });
+      }
+      function gameKey(li){ return "G" + state.current + "-" + li; }
+      function renderGame(g, li){
+        var box = $("game-box");
+        var doneKey = gameKey(li);
+        var html = '<div class="game"><h4>' + g.title + '</h4><p class="gintro">' + g.intro + '</p>';
+        if (g.type === "sort"){
+          html += g.items.map(function(it, ii){
+            return '<div class="gitem" id="gi-' + ii + '"><span>' + it.t + '</span>' +
+              g.buckets.map(function(b, bi){
+                return '<button class="gbtn" type="button" data-ii="' + ii + '" data-bi="' + bi + '">' + b + '</button>';
+              }).join("") + '<div class="gwhy" id="gw-' + ii + '"></div></div>';
+          }).join("");
+          html += '<div class="gdone" id="gdone" style="display:none">' + g.done + '</div></div>';
+          box.innerHTML = html;
+          var correct = 0, total = g.items.length;
+          var hint = g.buckets.length === 2
+            ? "Not quite — is it a recorded fact, or meaning that can change a decision?"
+            : "Not quite — what happened, what will happen, or what should we do?";
+          var btns = box.querySelectorAll(".gbtn");
+          for (var k = 0; k < btns.length; k++){
+            btns[k].addEventListener("click", function(){
+              var ii = parseInt(this.getAttribute("data-ii"), 10);
+              var bi = parseInt(this.getAttribute("data-bi"), 10);
+              var row = $("gi-" + ii);
+              if (row.classList.contains("ok")) return;
+              var it = g.items[ii];
+              if (bi === it.b){
+                row.classList.add("ok"); row.classList.remove("no");
+                $("gw-" + ii).textContent = "Right. " + it.why;
+                var rowBtns = row.querySelectorAll(".gbtn");
+                for (var m = 0; m < rowBtns.length; m++) rowBtns[m].disabled = true;
+                this.classList.add("sel");
+                correct++;
+                if (correct === total){
+                  state.gamesDone[doneKey] = true;
+                  $("gdone").style.display = "";
+                }
+              } else {
+                row.classList.add("no");
+                $("gw-" + ii).textContent = hint;
+              }
+            });
+          }
+        } else if (g.type === "build"){
+          html += g.groups.map(function(gr, gi){
+            return '<div class="ggroup" id="gg-' + gi + '"><strong>' + gr.label + '</strong>' +
+              gr.options.map(function(o, oi){
+                return '<button class="gbtn" type="button" data-gi="' + gi + '" data-oi="' + oi + '">' + o + '</button>';
+              }).join("") + '<div class="gwhy" id="gh-' + gi + '"></div></div>';
+          }).join("");
+          html += '<button class="btn btn-gold" id="gcheck" type="button">Check my sentence</button>' +
+            '<div class="gdone" id="gdone" style="display:none"></div></div>';
+          box.innerHTML = html;
+          var picks = {};
+          var gbtns = box.querySelectorAll(".gbtn");
+          for (var k2 = 0; k2 < gbtns.length; k2++){
+            gbtns[k2].addEventListener("click", function(){
+              var gi = parseInt(this.getAttribute("data-gi"), 10);
+              var oi = parseInt(this.getAttribute("data-oi"), 10);
+              picks[gi] = oi;
+              var grp = $("gg-" + gi);
+              var gb = grp.querySelectorAll(".gbtn");
+              for (var m2 = 0; m2 < gb.length; m2++) gb[m2].classList.remove("sel");
+              this.classList.add("sel");
+            });
+          }
+          $("gcheck").addEventListener("click", function(){
+            var allRight = true;
+            for (var gi2 = 0; gi2 < g.groups.length; gi2++){
+              var grp2 = $("gg-" + gi2);
+              if (picks[gi2] === undefined){ allRight = false; $("gh-" + gi2).textContent = "Pick one for this slot first."; continue; }
+              if (picks[gi2] === g.groups[gi2].a){ grp2.classList.add("ok"); $("gh-" + gi2).textContent = "Right."; }
+              else { grp2.classList.remove("ok"); allRight = false; $("gh-" + gi2).textContent = g.groups[gi2].hint; }
+            }
+            var dn = $("gdone");
+            if (allRight){
+              state.gamesDone[doneKey] = true;
+              dn.innerHTML = "<strong>" + g.sentence + "</strong><br>" + g.done;
+              dn.style.display = "";
+            } else {
+              dn.style.display = "none";
+            }
+          });
+        }
+      }
+      function gamesDoneCount(){
+        var done = 0;
+        for (var k in state.gamesDone){ if (k.indexOf("G" + state.current + "-") === 0) done++; }
+        return done;
+      }
+      function badgeShelfHTML(ep){
+        var perfect = state.score === ep.quiz.length;
+        var games = (ep.lessons || []).filter(function(L){ return !!L.game; }).length;
+        var gm = games > 0 && gamesDoneCount() >= games;
+        function chip(name, desc, got){
+          return '<span class="badge-chip ' + (got ? "got" : "miss") + '">' + (got ? "★ " : "☆ ") + name + '<small>' + desc + '</small></span>';
+        }
+        return '<div class="badge-shelf">' +
+          chip(ep.badge, "Clear this episode", true) +
+          chip("Perfect Run", "Score 3/3 on the checkpoint", perfect) +
+          (games > 0 ? chip("Game Master", "Finish all " + games + " games in this episode", gm) : "") +
+          '</div>';
+      }
+      function certRowHTML(){
+        return '<div class="cert-row"><label for="cert-input">Name for your certificate (optional): </label>' +
+          '<input id="cert-input" type="text" maxlength="60" placeholder="Your name" autocomplete="name">' +
+          '<button class="btn btn-gold" id="btn-cert" type="button">Print badge certificate (PDF)</button></div>';
+      }
+      function shelfHTML(ep){
+        if (!ep.shelf) return "";
+        var h = '<div class="shelf"><h4>Keep learning with Dr. K</h4><p class="snote">Optional — not graded, not on any test. Dr. K’s picks for the curious.</p>';
+        ep.shelf.forEach(function(s){
+          h += '<a href="' + s.url + '" target="_blank" rel="noopener"><span class="kind">' + (s.kind === "watch" ? "Watch" : "Read") + '</span><b>' + s.title + '</b><span>' + s.note + '</span></a>';
+        });
+        return h + '</div>';
+      }
+      function outroHTML(ep){
+        return ep.outro ? '<div class="drk-outro">' + ep.outro + '</div>' : "";
+      }
+      function openCert(ep){
+        var name = $("cert-input") ? $("cert-input").value.trim() : "";
+        $("cert-name").textContent = name || "An MSBA Orientation player";
+        $("cert-ep").textContent = "Episode " + ep.n + ": " + ep.title;
+        $("cert-badge").textContent = ep.badge;
+        $("cert-score").textContent = "Checkpoint: " + state.score + " / " + ep.quiz.length + " · Episode value: +" + epMaxXP(ep) + " XP";
+        var bonus = [];
+        if (state.score === ep.quiz.length) bonus.push("Perfect Run");
+        var games = (ep.lessons || []).filter(function(L){ return !!L.game; }).length;
+        if (games > 0 && gamesDoneCount() >= games) bonus.push("Game Master");
+        $("cert-bonus").textContent = bonus.length ? "Bonus badges: " + bonus.join(" · ") : "Bonus badges: none this run — replay the games and the checkpoint to earn them.";
+        $("cert-date").textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+        $("cert-overlay").classList.add("open");
+      }
+      /* ---------- wiring ---------- */
+      $("btn-exit").addEventListener("click", exitPlayer);
+      $("btn-start").addEventListener("click", function(){
+        var firstOpen = EPISODES.findIndex(function(_, i){ return !state.cleared[i] && isUnlocked(i); });
+        if (firstOpen === -1) firstOpen = 0;
+        openEpisode(firstOpen);
+      });
+      var _pb = $("btn-cert-print"); if (_pb) _pb.addEventListener("click", function(){ window.print(); });
+      var _cb2 = $("btn-cert-close"); if (_cb2) _cb2.addEventListener("click", function(){ $("cert-overlay").classList.remove("open"); });
+      var _ov = $("cert-overlay"); if (_ov) _ov.addEventListener("click", function(e){ if (e.target === this) this.classList.remove("open"); });
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ var o = $("cert-overlay"); if (o) o.classList.remove("open"); } });
+      renderTrail();
+      updateHUD();
+    </script>
+
+  </body>
+</html>
