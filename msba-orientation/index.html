@@ -1390,7 +1390,11 @@
             inner += '<rect x="' + vizNum(L, 1) + '" y="' + y + '" width="' + vizNum(Math.max(loX - L, 2), 1) + '" height="' + barH + '" fill="#0d9488"/>';
             if (t.hi > t.lo) inner += '<rect x="' + vizNum(loX, 1) + '" y="' + y + '" width="' + vizNum(hiX - loX, 1) + '" height="' + barH + '" fill="#0d9488" fill-opacity="0.35"/>';
             var crLabel = t.lo === t.hi ? t.lo + ' cr' : t.lo + '–' + t.hi + ' cr';
-            inner += '<text x="' + vizNum(hiX + 6, 1) + '" y="' + (y + 15) + '" font-size="12" font-weight="700" fill="#1f3a5f">' + crLabel + '</text>';
+            // Credit label lives INSIDE the solid bar, right-aligned: the old
+            // label sat past the bar end (hiX + 6), so the 15-cr bar's label
+            // started at x=554 in a 560-wide chart and clipped to "1" live.
+            var lblX = t.hi > t.lo ? loX : hiX;
+            inner += '<text x="' + vizNum(lblX - 6, 1) + '" y="' + (y + 15) + '" font-size="12" font-weight="700" fill="#ffffff" text-anchor="end">' + crLabel + '</text>';
             inner += '<text x="' + L + '" y="' + (y + 38) + '" font-size="12" fill="#2b2620">' + vizEsc(t.courses) + '</text>';
             var runLabel = runLo === runHi ? 'Running total: ' + runLo : 'Running total: ' + runLo + '–' + runHi;
             inner += '<text x="' + L + '" y="' + (y + 54) + '" font-size="12" fill="#6b6257">' + runLabel + '</text>';
